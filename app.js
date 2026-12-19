@@ -26,22 +26,22 @@ function start(){
 function profil(){
   const f=Object.keys(fort).length,a=Object.keys(aufg).length,tot=stats.ja+stats.nein;
   const z=(v,l)=>`<div class="zahl"><b>${v}</b><small>${l}</small></div>`;
-  $("profil").innerHTML=`<h2>Dein Profil</h2><div class="zahlen">${z(f+"/"+LEKT.length,"Lektionen")}${z(a+"/"+LEKT.length,"Fotoaufgaben")}${z(tot?Math.round(100*stats.ja/tot)+" %":"–","Quiz richtig")}${z(anzFotos,"Portfolio-Fotos")}</div><h2>Lektionen</h2>`+
+  $("profil").innerHTML=`<h2>Dein Profil</h2><div class="zahlen">${z(f+"/"+LEKT.length,"Lektionen")}${z(a+"/"+LEKT.length,"Fotoaufgaben")}${z(tot?Math.round(100*stats.ja/tot)+" %":"–","Quiz richtig")}${z(anzFotos,"Portfolio-Fotos")}${z(stats.best?stats.best+"/10":"–","Bester Abschlusstest")}</div><h2>Lektionen</h2>`+
   LEKT.map((l,i)=>`<div class="zeile"><span>${i+1}. ${l.t}</span><span class="mono">${fort[i]?"Quiz ✓":"Quiz –"} · ${aufg[i]?"Aufgabe ✓":"Aufgabe –"}</span></div>`).join("");
 }
 
 function liste(){
   $("academy").innerHTML=`<h2>Academy</h2><p class="sub">${Object.keys(fort).length} von ${LEKT.length} Lektionen geschafft</p><div style="margin-top:14px">`+
-  LEKT.map((l,i)=>`<button class="lekt" data-i="${i}"><span><h3>${i+1}. ${l.t}</h3><small>${l.min} · ${l.q.length} Quizfragen · 1 Fotoaufgabe</small></span><span class="haken">${fort[i]?"✓":"›"}</span></button>`).join("")+"</div>";
+  LEKT.map((l,i)=>`<button class="lekt" data-i="${i}"><span class="nr">${String(i+1).padStart(2,"0")}</span><span class="lt"><h3>${l.t}</h3><small>${l.min} · ${l.q.length} Quizfragen · 1 Fotoaufgabe</small></span><span class="haken">${fort[i]?"✓":"›"}</span></button>`).join("")+`</div><button class="cta" id="pruef" style="margin-top:14px">🎓 Abschlusstest (10 Fragen)</button>`;
 }
-$("academy").onclick=e=>{const b=e.target.closest(".lekt");if(b)oeffne(+b.dataset.i);if(e.target.closest(".zurueck"))liste()};
+$("academy").onclick=e=>{const b=e.target.closest(".lekt");if(b)oeffne(+b.dataset.i);if(e.target.closest("#pruef"))pruefung();if(e.target.closest(".zurueck"))liste()};
 
 function oeffne(i){
   const l=LEKT[i],ok=new Set();
-  $("academy").innerHTML=`<button class="zurueck">‹ Alle Lektionen</button><h2>${l.t}</h2>`+l.txt.map(t=>`<p>${t}</p>`).join("")+(l.sim?simHTML():"")+
+  $("academy").innerHTML=`<button class="zurueck">‹ Alle Lektionen</button><h2>${l.t}</h2>`+l.txt.map(t=>`<p>${t}</p>`).join("")+(l.sim?simHTML():"")+(DEMOS[l.demo]?DEMOS[l.demo].html():"")+
   `<h2>Quiz</h2><div id="quiz"></div><p class="urteil" id="fertig"></p><h2>Fotoaufgabe</h2><label class="aufgabe"><input type="checkbox" id="aufg" ${aufg[i]?"checked":""}><span>${l.aufgabe}</span></label>`;
   $("aufg").onchange=e=>{if(e.target.checked)aufg[i]=true;else delete aufg[i];sichere("aufgaben",aufg)};
-  if(l.sim)simStart();
+  if(l.sim)simStart();if(DEMOS[l.demo])DEMOS[l.demo].start();
   $("quiz").innerHTML=l.q.map((q,n)=>`<div class="frage">${q.f}</div>`+q.a.map((a,k)=>`<button class="antw" data-n="${n}" data-k="${k}">${a}</button>`).join("")+`<p class="erkl" id="e${n}"></p>`).join("");
   $("quiz").onclick=e=>{
     const b=e.target.closest(".antw");if(!b||ok.has(+b.dataset.n)||b.classList.contains("falsch"))return;
@@ -75,5 +75,24 @@ function simStart(){
     $("tipps").textContent=`Hintergrund: ${N<=2.8?"stark unscharf":N<=5.6?"leicht unscharf":"fast komplett scharf"}. Bewegung: ${den>=250?"eingefroren":den>=60?"fast scharf":"verwischt"}. Rauschen: ${iso<=400?"kaum":iso<=1600?"sichtbar":"deutlich"}.`;
   };
   ["rb","rz","ri"].forEach(id=>$(id).oninput=rechne);rechne();
+}
+const szeneSVG=id=>`<svg id="${id}" viewBox="0 0 320 180" role="img" aria-label="Beispielszene"><rect width="320" height="180" fill="#9ccbf0"/><circle cx="250" cy="40" r="16" fill="#ffd166"/><path d="M0 120L70 60L130 110L190 50L260 115L320 80V180H0Z" fill="#6c7a89"/><rect y="120" width="320" height="60" fill="#4c9a5b"/><rect x="60" y="100" width="48" height="36" fill="#d98e5f"/><path d="M54 100L84 78L114 100Z" fill="#a23e2a"/><rect x="152" y="112" width="6" height="26" fill="#5c3b1e"/><circle cx="155" cy="104" r="18" fill="#2f7d3f"/><circle cx="215" cy="126" r="6" fill="#f4c7a1"/><rect x="209" y="132" width="12" height="22" fill="#e63946"/><g id="${id}g" stroke="#fff" stroke-opacity=".8" stroke-width=".8" display="none"><path d="M106.7 0V180M213.3 0V180M0 60H320M0 120H320"/><g fill="#ffb347"><circle cx="106.7" cy="60" r="4"/><circle cx="213.3" cy="60" r="4"/><circle cx="106.7" cy="120" r="4"/><circle cx="213.3" cy="120" r="4"/></g></g><rect id="${id}w" width="320" height="180" fill="#ffa03c" fill-opacity="0"/></svg>`;
+const DEMOS={
+fov:{html:()=>`<h2>Brennweiten-Vergleich</h2><div class="karte">${szeneSVG("sf")}<div class="regler"><label for="rf2">Brennweite</label><input id="rf2" type="range" min="14" max="200" value="14"><b id="vf2"></b></div><p class="erkl" id="fh"></p></div>`,
+ start(){const r=()=>{const f=+$("rf2").value,w=320*14/f,h=180*14/f;$("sf").setAttribute("viewBox",`${160-w/2} ${90-h/2} ${w} ${h}`);$("vf2").textContent=f+" mm";
+  $("fh").textContent=f<=24?"Weitwinkel: viel Umgebung, Linien wirken dynamisch.":f<=70?"Normalbereich: ähnlich wie das menschliche Sehen.":"Tele: enger Ausschnitt, Distanzen wirken gedrängt."};$("rf2").oninput=r;r()}},
+grid:{html:()=>`<h2>Drittel-Raster</h2><div class="karte">${szeneSVG("sg")}<label class="chk"><input type="checkbox" id="gc"> Raster und Schnittpunkte zeigen</label><p class="erkl">Person und Haus liegen nahe an Schnittpunkten. Das gibt dem Bild Spannung.</p></div>`,
+ start(){$("gc").onchange=e=>$("sgg").setAttribute("display",e.target.checked?"inline":"none")}},
+wb:{html:()=>`<h2>Farbtemperatur</h2><div class="karte">${szeneSVG("sw")}<div class="regler"><label for="rk">Lichtfarbe</label><input id="rk" type="range" min="2000" max="9000" step="100" value="5500"><b id="vk"></b></div><p class="erkl" id="kh"></p></div>`,
+ start(){const r=()=>{const k=+$("rk").value,t=(k-5500)/3500,w=$("sww");w.setAttribute("fill",t<0?"#ffa03c":"#3c78ff");w.setAttribute("fill-opacity",Math.abs(t)*.5);$("vk").textContent=k+" K";
+  $("kh").textContent=k<4000?"Warmes Licht (Kerze, Glühlampe): Das Bild wirkt orange.":k<6500?"Neutrales Tageslicht: Farben wirken natürlich.":"Kühles Licht (Schatten, Bewölkung): Das Bild wirkt bläulich."};$("rk").oninput=r;r()}}};
+function pruefung(){
+  const pool=LEKT.flatMap(l=>l.q).sort(()=>Math.random()-.5).slice(0,10);let ja=0,n=0;
+  $("academy").innerHTML=`<button class="zurueck">‹ Alle Lektionen</button><h2>Abschlusstest</h2><p class="sub">${pool.length} Fragen, jede Antwort zählt einmal.</p><div id="quiz"></div><p class="urteil" id="fertig"></p>`;
+  $("quiz").innerHTML=pool.map((q,i)=>`<div class="frage">${i+1}. ${q.f}</div>`+q.a.map((a,k)=>`<button class="antw" data-n="${i}" data-k="${k}">${a}</button>`).join("")+`<p class="erkl" id="e${i}"></p>`).join("");
+  $("quiz").onclick=e=>{const b=e.target.closest(".antw");if(!b)return;const i=+b.dataset.n,q=pool[i],bl=[...document.querySelectorAll(`[data-n="${i}"]`)];if(bl[0].disabled)return;
+    bl.forEach(x=>x.disabled=true);bl[q.r].classList.add("richtig");if(+b.dataset.k===q.r)ja++;else b.classList.add("falsch");$("e"+i).textContent=q.e;
+    if(++n===pool.length){stats.best=Math.max(stats.best||0,ja);sichere("stats",stats);$("fertig").textContent=`Ergebnis: ${ja} von ${pool.length} richtig (Bestwert ${stats.best})`;$("fertig").className="urteil "+(ja>=pool.length*.7?"gut":"schlecht")}};
+  scrollTo(0,0);
 }
 start();

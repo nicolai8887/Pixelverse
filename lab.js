@@ -45,3 +45,21 @@ function dof(){
   $("rout").textContent=`Scharf von ${m(nah)} bis ${fern===Infinity?"unendlich":m(fern)}`+(fern===Infinity?"":` (${((fern-nah)/10).toFixed(0)} cm Schärfentiefe)`);
 }
 ["rf","rn","rs","rc"].forEach(id=>$(id).oninput=dof);dof();
+
+/* Raster, Vergleich, Statistik */
+$("gitter1").onchange=e=>$("vpack").classList.toggle("gitter",e.target.checked);
+const lies=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+const vzeige=()=>{$("vgl").hidden=!($("ia").getAttribute("src")&&$("ib").getAttribute("src"));$("vs").oninput()};
+$("va").onchange=async e=>{if(e.target.files[0]){$("ia").src=await lies(e.target.files[0]);vzeige()}};
+$("vb").onchange=async e=>{if(e.target.files[0]){$("ib").src=await lies(e.target.files[0]);vzeige()}};
+$("vs").oninput=()=>{$("ib").style.clipPath=`inset(0 0 0 ${$("vs").value}%)`};
+$("stat").onchange=async ev=>{
+  const fs=[...ev.target.files],daten=[];
+  for(const f of fs){try{const x=await exifr.parse(f,["FocalLength","FNumber","ISO"]);if(x&&(x.FocalLength||x.FNumber||x.ISO))daten.push(x)}catch(e){}}
+  const gr={Brennweite:[x=>x.FocalLength,[[24,"unter 24 mm"],[50,"24 bis 50 mm"],[100,"50 bis 100 mm"],[1e9,"über 100 mm"]]],
+    Blende:[x=>x.FNumber,[[2.8,"f/2.8 oder offener"],[5.6,"f/2.8 bis 5.6"],[11,"f/5.6 bis 11"],[1e9,"über f/11"]]],
+    ISO:[x=>x.ISO,[[200,"bis 200"],[800,"200 bis 800"],[3200,"800 bis 3200"],[1e9,"über 3200"]]]};
+  $("statout").innerHTML=`<p class="erkl">${daten.length} von ${fs.length} Fotos haben Aufnahmedaten.</p>`+Object.entries(gr).map(([k,[get,g]])=>{
+    const z=g.map(()=>0);daten.forEach(x=>{const v=get(x);if(v!=null)z[g.findIndex(s=>v<=s[0])]++});const m=Math.max(...z,1);
+    return `<h3>${k}</h3>`+g.map((s,i)=>`<div class="balken"><span>${s[1]}</span><i style="width:${z[i]/m*100}%"></i><b>${z[i]}</b></div>`).join("")}).join("");
+};

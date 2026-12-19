@@ -70,3 +70,13 @@ dialog label{margin-top:8px}.reihe{display:flex;gap:8px;margin-top:12px}
 .zahl b{display:block;font:2.6rem/1 "Instrument Serif",serif;color:var(--akz)}
 .zeile{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rand)}
 main{padding-bottom:64px}[hidden]{display:none!important}
+
+.lekt{gap:16px}.nr{font:2.8rem/1 "Instrument Serif",serif;color:var(--akz);min-width:60px}.lt{flex:1}
+.karte svg{width:100%;display:block;border-radius:12px}.chk{display:flex;gap:10px;align-items:center;margin:10px 0}.chk input{width:auto}
+.antw:disabled{color:var(--ink);opacity:1;cursor:default}
+.vpack{position:relative}.vpack img{display:block;max-width:100%}
+.vpack.gitter::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.33% - 1px),#fffa 0 33.33%,transparent 0 calc(66.66% - 1px),#fffa 0 66.66%,transparent 0),linear-gradient(transparent calc(33.33% - 1px),#fffa 0 33.33%,transparent 0 calc(66.66% - 1px),#fffa 0 66.66%,transparent 0)}
+.vbuehne{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#000;margin:12px 0 8px}
+.vbuehne img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.balken{display:grid;grid-template-columns:140px 1fr 30px;gap:10px;align-items:center;margin:6px 0;font-size:.9rem}
+.balken i{height:10px;border-radius:5px;background:var(--akz);min-width:2px}.balken b{font-family:"DM Mono",monospace;text-align:right;font-weight:400}

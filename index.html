@@ -36,7 +36,7 @@
   <h2>Frame Lab</h2>
   <label class="drop"><input type="file" id="datei" accept="image/*">📷 Foto analysieren<br><small>Das Bild bleibt auf deinem Gerät.</small></label>
   <div id="ergebnis" hidden>
-    <img id="vorschau" alt="Dein Foto">
+    <div class="vpack" id="vpack"><img id="vorschau" alt="Dein Foto"></div><label class="chk"><input type="checkbox" id="gitter1"> Drittel-Raster über dem Foto zeigen</label>
     <h2>Aufnahmedaten</h2><div class="karte"><dl id="exif"></dl><p class="erkl" id="exifhinweis"></p></div>
     <h2>Histogramm</h2><canvas id="hist" width="640" height="200" role="img" aria-label="Histogramm"></canvas>
     <div class="karte" id="analyse"></div>
@@ -48,6 +48,11 @@
     <label>Abstand (m)<input id="rs" type="number" value="2" min="0.1" step="0.1"></label>
     <label>Sensor<select id="rc"><option value="0.03">Vollformat</option><option value="0.02">APS-C</option><option value="0.015">Micro 4/3</option><option value="0.006">Smartphone</option></select></label>
   </div><p class="urteil mono" id="rout"></p></div>
+<h2>Foto-Vergleich</h2>
+  <div class="karte"><div class="raster"><label>Foto A<input type="file" id="va" accept="image/*"></label><label>Foto B<input type="file" id="vb" accept="image/*"></label></div>
+  <div id="vgl" hidden><div class="vbuehne"><img id="ia" alt="Foto A"><img id="ib" alt="Foto B"></div><input type="range" id="vs" min="0" max="100" value="50" aria-label="Wischer zwischen Foto A und B"><p class="erkl">Links siehst du Foto A, rechts Foto B. Zieh den Regler.</p></div></div>
+  <h2>Meine Aufnahme-Statistik</h2>
+  <div class="karte"><label>Mehrere Originalfotos auswählen<input type="file" id="stat" accept="image/*" multiple></label><div id="statout"></div></div>
 </section>
 <section id="portfolio" hidden>
   <div class="kopfzeile"><h2>Portfolio</h2><button class="knopf" id="diashow">▶ Diashow</button></div>
