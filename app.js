@@ -4,11 +4,10 @@ const laden=(k,d)=>{try{return JSON.parse(localStorage.getItem("pixelverse-"+k))
 const sichere=(k,v)=>{try{localStorage.setItem("pixelverse-"+k,JSON.stringify(v))}catch(e){}};
 let fort=laden("fortschritt",{}),aufg=laden("aufgaben",{}),stats=laden("stats",{ja:0,nein:0}),anzFotos=0;
 
-$("iris").innerHTML=[0,1,2,3,4,5].map(i=>`<path transform="rotate(${i*60})" d="M-18 -96 A96 96 0 0 1 52 -81 L20 -14 Z"/>`).join("");
 
 function gehe(t){
   document.querySelectorAll("#menue button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
-  ["start","academy","lab","portfolio","profil"].forEach(s=>$(s).hidden=s!==t);
+  ["start","academy","lab","portfolio","glossar","profil"].forEach(s=>$(s).hidden=s!==t);
   if(t==="start")start();if(t==="profil")profil();if(t==="academy")liste();
   scrollTo(0,0);
 }
@@ -17,10 +16,11 @@ $("kacheln").onclick=e=>{const b=e.target.closest(".kachel");if(b)gehe(b.dataset
 
 function start(){
   const n=LEKT.length,f=Object.keys(fort).length,next=LEKT.findIndex((_,i)=>!fort[i]);
-  $("weiter").textContent=next<0?"Alle Lektionen geschafft ✓":(f?"Weiter lernen: ":"Jetzt starten: ")+LEKT[next].t;
+  $("weiter").textContent=next<0?"Alle Lektionen geschafft ✓":(f?"Weiterlernen: ":"Kurs starten: ")+LEKT[next].t;
   $("weiter").onclick=()=>{gehe("academy");oeffne(next<0?0:next)};
-  $("kacheln").innerHTML=[["academy","01","Academy",`${f} von ${n} Lektionen`],["lab","02","Frame Lab","EXIF, Histogramm, Schärfentiefe"],["portfolio","03","Portfolio",`${anzFotos} Fotos`],["profil","04","Profil","Fortschritt und Statistik"]]
-    .map(([t,z,h,s])=>`<button class="kachel" data-t="${t}"><span class="mono">${z}</span><h3>${h}</h3><small>${s}</small></button>`).join("");
+  $("fb").style.width=100*f/n+"%";$("ft").textContent=`${f} von ${n} Lektionen abgeschlossen`;
+  $("kacheln").innerHTML=[["academy","Academy",`${n} Lektionen mit Quiz, Übungen und Fotoaufgaben`,"Lernen"],["lab","Frame Lab","EXIF, Histogramm, Vergleich und Rechner","Analysieren"],["portfolio","Portfolio",`${anzFotos} Fotos in Alben, mit Diashow`,"Zeigen"],["glossar","Glossar",`${GLOS.length} Begriffe von Blende bis Bokeh`,"Nachschlagen"]]
+    .map(([t,h,x,k])=>`<button class="kachel" data-t="${t}"><span class="mono">${k}</span><h3>${h}</h3><p>${x}</p><span class="pfeil">→</span></button>`).join("");
 }
 
 function profil(){
@@ -30,16 +30,20 @@ function profil(){
   LEKT.map((l,i)=>`<div class="zeile"><span>${i+1}. ${l.t}</span><span class="mono">${fort[i]?"Quiz ✓":"Quiz –"} · ${aufg[i]?"Aufgabe ✓":"Aufgabe –"}</span></div>`).join("");
 }
 
+const KAPS=["Grundlagen","Genres","Look und Bearbeitung"];
 function liste(){
-  $("academy").innerHTML=`<h2>Academy</h2><p class="sub">${Object.keys(fort).length} von ${LEKT.length} Lektionen geschafft</p><div style="margin-top:14px">`+
-  LEKT.map((l,i)=>`<button class="lekt" data-i="${i}"><span class="nr">${String(i+1).padStart(2,"0")}</span><span class="lt"><h3>${l.t}</h3><small>${l.min} · ${l.q.length} Quizfragen · 1 Fotoaufgabe</small></span><span class="haken">${fort[i]?"✓":"›"}</span></button>`).join("")+`</div><button class="cta" id="pruef" style="margin-top:14px">🎓 Abschlusstest (10 Fragen)</button>`;
+  $("academy").innerHTML=`<h2>Academy</h2><p class="sub">${Object.keys(fort).length} von ${LEKT.length} Lektionen abgeschlossen</p>`+KAPS.map(k=>{
+    const ids=LEKT.map((l,i)=>i).filter(i=>LEKT[i].kap===k),d=ids.filter(i=>fort[i]).length;
+    return `<div class="kap"><h3>${k}</h3><span class="mono">${d}/${ids.length}</span></div>`+ids.map(i=>{const l=LEKT[i];
+      return `<button class="lekt" data-i="${i}"><span class="nr">${String(i+1).padStart(2,"0")}</span><span class="lt"><h4>${l.t}</h4><small>${l.min} · ${l.q.length} Fragen · Fotoaufgabe</small></span><span class="haken">${fort[i]?"✓":"›"}</span></button>`}).join("")}).join("")+
+    `<button class="cta" id="pruef" style="margin-top:22px">Abschlusstest starten (10 Fragen)</button>`;
 }
-$("academy").onclick=e=>{const b=e.target.closest(".lekt");if(b)oeffne(+b.dataset.i);if(e.target.closest("#pruef"))pruefung();if(e.target.closest(".zurueck"))liste()};
+$("academy").onclick=e=>{const b=e.target.closest(".lekt");if(b)oeffne(+b.dataset.i);if(e.target.closest("#pruef"))pruefung();const nb=e.target.closest(".lnbtn");if(nb)oeffne(+nb.dataset.i);if(e.target.closest(".zurueck"))liste()};
 
 function oeffne(i){
   const l=LEKT[i],ok=new Set();
-  $("academy").innerHTML=`<button class="zurueck">‹ Alle Lektionen</button><h2>${l.t}</h2>`+l.txt.map(t=>`<p>${t}</p>`).join("")+(l.sim?simHTML():"")+(DEMOS[l.demo]?DEMOS[l.demo].html():"")+
-  `<h2>Quiz</h2><div id="quiz"></div><p class="urteil" id="fertig"></p><h2>Fotoaufgabe</h2><label class="aufgabe"><input type="checkbox" id="aufg" ${aufg[i]?"checked":""}><span>${l.aufgabe}</span></label>`;
+  $("academy").innerHTML=`<button class="zurueck">‹ Alle Lektionen</button><p class="mono" style="margin:18px 0 0">${l.kap.toUpperCase()} · LEKTION ${i+1}</p><h2 style="margin-top:6px">${l.t}</h2>`+l.txt.map(t=>`<p>${t}</p>`).join("")+(l.sim?simHTML():"")+(DEMOS[l.demo]?DEMOS[l.demo].html():"")+
+  `<h2>Quiz</h2><div id="quiz"></div><p class="urteil" id="fertig"></p><h2>Fotoaufgabe</h2><label class="aufgabe"><input type="checkbox" id="aufg" ${aufg[i]?"checked":""}><span>${l.aufgabe}</span></label><div class="lnav">${i>0?`<button class="lnbtn" data-i="${i-1}">‹ ${LEKT[i-1].t}</button>`:"<span></span>"}${i<LEKT.length-1?`<button class="lnbtn" data-i="${i+1}">${LEKT[i+1].t} ›</button>`:"<span></span>"}</div>`;
   $("aufg").onchange=e=>{if(e.target.checked)aufg[i]=true;else delete aufg[i];sichere("aufgaben",aufg)};
   if(l.sim)simStart();if(DEMOS[l.demo])DEMOS[l.demo].start();
   $("quiz").innerHTML=l.q.map((q,n)=>`<div class="frage">${q.f}</div>`+q.a.map((a,k)=>`<button class="antw" data-n="${n}" data-k="${k}">${a}</button>`).join("")+`<p class="erkl" id="e${n}"></p>`).join("");
@@ -95,4 +99,11 @@ function pruefung(){
     if(++n===pool.length){stats.best=Math.max(stats.best||0,ja);sichere("stats",stats);$("fertig").textContent=`Ergebnis: ${ja} von ${pool.length} richtig (Bestwert ${stats.best})`;$("fertig").className="urteil "+(ja>=pool.length*.7?"gut":"schlecht")}};
   scrollTo(0,0);
 }
+const GLOS=[["Autofokus", "Die Kamera stellt automatisch scharf. AF-S für ruhige, AF-C für bewegte Motive."], ["Belichtung", "Die Lichtmenge, die auf den Sensor fällt. Sie hängt von Blende, Zeit und ISO ab."], ["Belichtungskorrektur", "Du machst das Bild bewusst heller oder dunkler als die Kameraautomatik."], ["Blende", "Öffnung im Objektiv. Kleine Zahl (f/1.8) heisst grosse Öffnung, mehr Licht und weniger Schärfentiefe."], ["Blendenstufe", "Eine Verdoppelung oder Halbierung der Lichtmenge. Auch Stop oder EV genannt."], ["Bokeh", "Die Qualität der Unschärfe im Hintergrund."], ["Brennweite", "Abstand in Millimetern, der den Bildwinkel bestimmt. Klein ist weit, gross ist Tele."], ["Crop-Faktor", "Verhältnis der Sensorgrösse zum Vollformat. Er verengt den Bildwinkel."], ["Dynamikumfang", "Der Bereich von dunkel bis hell, den ein Sensor gleichzeitig erfassen kann."], ["Gegenlicht", "Die Lichtquelle steht hinter dem Motiv. Das ergibt Silhouetten oder Lichtkränze."], ["Goldene Stunde", "Die Zeit nach Sonnenaufgang und vor Sonnenuntergang mit weichem, warmem Licht."], ["Histogramm", "Diagramm der Helligkeitsverteilung. Links Schatten, rechts Lichter."], ["Hyperfokaldistanz", "Fokusabstand, bei dem alles von der halben Distanz bis unendlich scharf ist."], ["ISO", "Verstärkung des Sensorsignals. Hohe Werte machen heller, aber körniger."], ["JPEG", "Komprimiertes Bildformat, direkt verwendbar, mit weniger Bearbeitungsspielraum."], ["Mitzieher", "Das Motiv wird mit längerer Zeit begleitet. Es bleibt scharf, der Hintergrund verwischt."], ["RAW", "Rohdatenformat des Sensors mit maximalem Spielraum in der Bearbeitung."], ["Rauschen", "Körnige Störungen im Bild, besonders bei hohem ISO und in Schatten."], ["Schärfentiefe", "Der Bereich vor und hinter dem Fokuspunkt, der noch scharf wirkt."], ["Verschlusszeit", "Dauer, die der Sensor belichtet wird. Kurz friert Bewegung ein, lang verwischt sie."], ["Vignettierung", "Abdunkelung der Bildecken."], ["Weissabgleich", "Anpassung an die Lichtfarbe, damit Weiss neutral erscheint."]].sort((a,b)=>a[0].localeCompare(b[0]));
+function glossar(){const q=$("gsuche").value.toLowerCase(),l=GLOS.filter(([b,t])=>(b+t).toLowerCase().includes(q));
+  $("gliste").innerHTML=l.map(([b,t])=>`<div class="zeile gl"><b>${b}</b><span>${t}</span></div>`).join("")||'<p class="sub">Nichts gefunden.</p>'}
+$("gsuche").oninput=glossar;glossar();
+$("theme").onclick=()=>{const d=document.documentElement,dunkel=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+  d.dataset.theme=dunkel?"light":"dark";try{localStorage.setItem("pixelverse-theme",d.dataset.theme)}catch(e){}};
+try{const th=localStorage.getItem("pixelverse-theme");if(th)document.documentElement.dataset.theme=th}catch(e){}
 start();

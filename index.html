@@ -3,32 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pixelverse</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Figtree:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<title>Pixelverse – Fotografie lernen, analysieren, zeigen</title>
+<meta name="description" content="Fotografie-Academy, Bildanalyse-Labor und Portfolio an einem Ort.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="kopf"><div class="wrap">
-  <a class="logo" href="./">PIXEL<span>VERSE</span></a>
-  <nav id="menue">
+  <a class="logo" href="./"><i></i>Pixelverse</a>
+  <nav id="menue" aria-label="Hauptmenü">
     <button data-t="start" aria-selected="true">Start</button><button data-t="academy" aria-selected="false">Academy</button>
     <button data-t="lab" aria-selected="false">Frame Lab</button><button data-t="portfolio" aria-selected="false">Portfolio</button>
-    <button data-t="profil" aria-selected="false">Profil</button>
+    <button data-t="glossar" aria-selected="false">Glossar</button><button data-t="profil" aria-selected="false">Profil</button>
   </nav>
+  <button id="theme" class="icon" aria-label="Hell oder dunkel umschalten">◐</button>
 </div></header>
 <main class="wrap">
 <section id="start">
   <div class="hero">
-    <img class="heroimg" src="hero.jpg" alt="" onerror="this.remove()">
-    <svg class="iris" id="iris" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
-    <div class="herotext">
-      <p class="mono">f/1.8 · 1/250 · ISO 100</p>
-      <h1>Sieh <em>genauer</em> hin.</h1>
-      <p class="lead">Fotografie lernen, Bilder verstehen, Werk zeigen.</p>
-      <button class="cta" id="weiter"></button>
+    <div class="heroleft">
+      <p class="mono">FOTOGRAFIE · LERNEN · ANALYSIEREN · ZEIGEN</p>
+      <h1>Fotografie verstehen. Schritt für Schritt.</h1>
+      <p class="lead">Eine Academy mit Übungen, ein Labor für deine Bilder und ein Portfolio für deine besten Aufnahmen. An einem Ort.</p>
+      <div class="aktionen"><button class="cta" id="weiter"></button></div>
+      <div class="fortschritt"><div class="bar"><i id="fb"></i></div><small id="ft"></small></div>
     </div>
+    <div class="sucher" aria-hidden="true"><img class="heroimg" src="hero.jpg" alt="" onerror="this.remove()">
+      <i class="ecke e1"></i><i class="ecke e2"></i><i class="ecke e3"></i><i class="ecke e4"></i><i class="fokus"></i>
+      <span class="exifzeile mono">50 mm · f/1.8 · 1/250 · ISO 100</span></div>
   </div>
-  <div class="skala" aria-hidden="true"></div>
   <div class="kacheln" id="kacheln"></div>
 </section>
 <section id="academy" hidden></section>
@@ -48,7 +51,9 @@
     <label>Abstand (m)<input id="rs" type="number" value="2" min="0.1" step="0.1"></label>
     <label>Sensor<select id="rc"><option value="0.03">Vollformat</option><option value="0.02">APS-C</option><option value="0.015">Micro 4/3</option><option value="0.006">Smartphone</option></select></label>
   </div><p class="urteil mono" id="rout"></p></div>
-<h2>Foto-Vergleich</h2>
+<h2>Gleichwertige Belichtung</h2>
+  <div class="karte"><div class="raster"><label>Blende f/<input id="ga" type="number" value="2.8" step="0.1" min="1"></label><label>Zeit 1/<input id="gz" type="number" value="250" min="1"></label></div><div id="gout"></div></div>
+  <h2>Foto-Vergleich</h2>
   <div class="karte"><div class="raster"><label>Foto A<input type="file" id="va" accept="image/*"></label><label>Foto B<input type="file" id="vb" accept="image/*"></label></div>
   <div id="vgl" hidden><div class="vbuehne"><img id="ia" alt="Foto A"><img id="ib" alt="Foto B"></div><input type="range" id="vs" min="0" max="100" value="50" aria-label="Wischer zwischen Foto A und B"><p class="erkl">Links siehst du Foto A, rechts Foto B. Zieh den Regler.</p></div></div>
   <h2>Meine Aufnahme-Statistik</h2>
@@ -60,8 +65,10 @@
   <div class="chips" id="chips"></div>
   <div class="galerie" id="galerie"></div>
 </section>
+<section id="glossar" hidden><h2>Glossar</h2><input id="gsuche" type="search" placeholder="Begriff suchen" aria-label="Glossar durchsuchen"><div id="gliste"></div></section>
 <section id="profil" hidden></section>
 </main>
+<footer class="fuss"><div class="wrap">Pixelverse · Fortschritt und Fotos bleiben in diesem Browser gespeichert.</div></footer>
 <dialog id="box"><img id="gross" alt="">
   <label>Titel<input id="titel"></label>
   <label>Album<input id="albumfeld" list="albumliste" placeholder="z. B. Reisen"></label><datalist id="albumliste"></datalist>

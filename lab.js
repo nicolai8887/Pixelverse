@@ -63,3 +63,8 @@ $("stat").onchange=async ev=>{
     const z=g.map(()=>0);daten.forEach(x=>{const v=get(x);if(v!=null)z[g.findIndex(s=>v<=s[0])]++});const m=Math.max(...z,1);
     return `<h3>${k}</h3>`+g.map((s,i)=>`<div class="balken"><span>${s[1]}</span><i style="width:${z[i]/m*100}%"></i><b>${z[i]}</b></div>`).join("")}).join("");
 };
+
+/* Gleichwertige Belichtung */
+const gleich=()=>{const N=+$("ga").value,d=+$("gz").value;if(!(N>0&&d>0))return;
+  $("gout").innerHTML=[1.4,1.8,2.8,4,5.6,8,11,16].map(n=>{const den=d*(N/n)**2;return `<div class="zeile"><span class="mono">f/${n}</span><b>${den>=1?"1/"+Math.round(den)+" s":(1/den).toFixed(1)+" s"}</b></div>`}).join("")+'<p class="erkl">Alle Paare belichten gleich hell. Du entscheidest, ob dir Schärfentiefe oder Bewegung wichtiger ist.</p>'};
+$("ga").oninput=$("gz").oninput=gleich;gleich();
