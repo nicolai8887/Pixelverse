@@ -1,0 +1,40 @@
+:root{color-scheme:light dark;--bg:light-dark(#f2efe9,#111110);--karte:light-dark(#fff,#1c1b19);--ink:light-dark(#1b1a18,#f1eee8);
+--mute:light-dark(#6b665d,#a39d90);--akz:light-dark(#b34a00,#ffb347);--onakz:light-dark(#fff,#1b1a18);--rand:light-dark(#d9d3c7,#34312c);
+--ok:light-dark(#1d7a46,#5fd08d);--fehl:light-dark(#b3261e,#ff8a80)}
+body{margin:0 auto;max-width:900px;padding:20px 16px 48px;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0}
+h1{font-size:3rem;line-height:1}h1 span{color:var(--akz)}h2{font-size:1.7rem;margin:24px 0 8px}h3{font-size:1.25rem}
+.sub,.erkl,small{color:var(--mute)}.sub{margin:4px 0 0}.erkl{font-size:.95rem;margin:4px 0}
+button,input,select{font:inherit;color:var(--ink)}button{cursor:pointer}
+input,select{background:var(--bg);border:2px solid var(--rand);border-radius:10px;padding:8px;min-width:0}
+:focus-visible{outline:3px solid var(--akz);outline-offset:2px}
+.tabs{display:flex;gap:8px;margin:20px 0}
+.tab{flex:1;padding:12px;border:2px solid var(--rand);border-radius:12px;background:var(--karte);font-weight:700}
+.tab[aria-selected=true]{background:var(--akz);border-color:var(--akz);color:var(--onakz)}
+.karte{background:var(--karte);border-radius:16px;padding:16px;margin-bottom:12px}
+.lekt{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;border:2px solid var(--rand);border-radius:14px;background:var(--karte);padding:14px 16px;margin-bottom:10px}
+.lekt small{display:block}.haken{font-size:1.4rem;color:var(--ok)}
+.zurueck{border:0;background:none;color:var(--akz);font-weight:700;padding:0;margin-bottom:8px}
+.frage{margin:18px 0 6px;font-weight:700}
+.antw{display:block;width:100%;text-align:left;padding:10px 14px;margin:6px 0;border:2px solid var(--rand);border-radius:10px;background:var(--bg)}
+.antw.richtig{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}.antw.falsch{border-color:var(--fehl)}
+#szene{position:relative;height:210px;border-radius:12px;overflow:hidden;background:linear-gradient(#7fb4e8,#f7d9a0);transition:filter .15s}
+#hg{position:absolute;left:-20px;right:-20px;bottom:0;height:100px;background:repeating-linear-gradient(90deg,#2d6a4f 0 24px,#74c69d 24px 48px)}
+#ball{position:absolute;left:50%;top:38px;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:conic-gradient(#e63946 0 25%,#fff 0 50%,#e63946 0 75%,#fff 0)}
+#rausch{position:absolute;inset:0;mix-blend-mode:overlay;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.regler{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:10px 0}
+input[type=range]{accent-color:var(--akz);width:100%;padding:0}
+.urteil{font-weight:700;margin:8px 0}.gut{color:var(--ok)}.schlecht{color:var(--fehl)}
+.drop{display:block;border:2px dashed var(--akz);border-radius:16px;padding:28px 16px;text-align:center;cursor:pointer;font-weight:700}.drop input{display:none}
+#vorschau{max-width:100%;border-radius:12px;display:block;margin:12px 0}
+#hist{width:100%;height:160px;background:var(--karte);border-radius:12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:700}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.raster label{display:flex;flex-direction:column;font-size:.9rem;color:var(--mute)}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:16px}
+.galerie button{padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--karte);aspect-ratio:1}
+.galerie img{width:100%;height:100%;object-fit:cover;display:block}
+dialog{max-width:min(96vw,900px);border:0;border-radius:16px;background:var(--karte);color:var(--ink);padding:12px}
+dialog::backdrop{background:#000c}dialog img{max-width:100%;max-height:70vh;display:block;margin:0 auto 10px;border-radius:8px}
+dialog input{width:100%;box-sizing:border-box}.reihe{display:flex;gap:8px;margin-top:10px}
+.reihe button{flex:1;padding:10px;border:2px solid var(--rand);border-radius:10px;background:var(--bg)}
+[hidden]{display:none!important}
