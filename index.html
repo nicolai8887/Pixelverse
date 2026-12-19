@@ -4,19 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixelverse</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Figtree:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Pixel<span>verse</span></h1>
-<p class="sub">Lerne Fotografie, verstehe deine Bilder und zeige deine besten Fotos.</p>
-<nav class="tabs" role="tablist">
-  <button class="tab" data-t="academy" aria-selected="true">Academy</button>
-  <button class="tab" data-t="lab" aria-selected="false">Frame Lab</button>
-  <button class="tab" data-t="portfolio" aria-selected="false">Portfolio</button>
-</nav>
-<section id="academy"></section>
+<header class="kopf"><div class="wrap">
+  <a class="logo" href="./">PIXEL<span>VERSE</span></a>
+  <nav id="menue">
+    <button data-t="start" aria-selected="true">Start</button><button data-t="academy" aria-selected="false">Academy</button>
+    <button data-t="lab" aria-selected="false">Frame Lab</button><button data-t="portfolio" aria-selected="false">Portfolio</button>
+    <button data-t="profil" aria-selected="false">Profil</button>
+  </nav>
+</div></header>
+<main class="wrap">
+<section id="start">
+  <div class="hero">
+    <img class="heroimg" src="hero.jpg" alt="" onerror="this.remove()">
+    <svg class="iris" id="iris" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <div class="herotext">
+      <p class="mono">f/1.8 · 1/250 · ISO 100</p>
+      <h1>Sieh <em>genauer</em> hin.</h1>
+      <p class="lead">Fotografie lernen, Bilder verstehen, Werk zeigen.</p>
+      <button class="cta" id="weiter"></button>
+    </div>
+  </div>
+  <div class="skala" aria-hidden="true"></div>
+  <div class="kacheln" id="kacheln"></div>
+</section>
+<section id="academy" hidden></section>
 <section id="lab" hidden>
+  <h2>Frame Lab</h2>
   <label class="drop"><input type="file" id="datei" accept="image/*">📷 Foto analysieren<br><small>Das Bild bleibt auf deinem Gerät.</small></label>
   <div id="ergebnis" hidden>
     <img id="vorschau" alt="Dein Foto">
@@ -30,13 +47,23 @@
     <label>Blende f/<input id="rn" type="number" value="1.8" min="1" step="0.1"></label>
     <label>Abstand (m)<input id="rs" type="number" value="2" min="0.1" step="0.1"></label>
     <label>Sensor<select id="rc"><option value="0.03">Vollformat</option><option value="0.02">APS-C</option><option value="0.015">Micro 4/3</option><option value="0.006">Smartphone</option></select></label>
-  </div><p class="urteil" id="rout"></p></div>
+  </div><p class="urteil mono" id="rout"></p></div>
 </section>
 <section id="portfolio" hidden>
-  <label class="drop"><input type="file" id="pfoto" accept="image/*" multiple>🖼️ Fotos zum Portfolio hinzufügen<br><small>Gespeichert nur in diesem Browser. Grosse Bilder werden auf 1600 px verkleinert.</small></label>
+  <div class="kopfzeile"><h2>Portfolio</h2><button class="knopf" id="diashow">▶ Diashow</button></div>
+  <label class="drop"><input type="file" id="pfoto" accept="image/*" multiple>🖼️ Fotos hinzufügen<br><small>Gespeichert nur in diesem Browser, verkleinert auf 1600 px. Neue Fotos landen im gewählten Album.</small></label>
+  <div class="chips" id="chips"></div>
   <div class="galerie" id="galerie"></div>
-  <dialog id="box"><img id="gross" alt=""><input id="titel" aria-label="Titel"><div class="reihe"><button id="loeschen">Löschen</button><button id="zu">Schliessen</button></div></dialog>
 </section>
+<section id="profil" hidden></section>
+</main>
+<dialog id="box"><img id="gross" alt="">
+  <label>Titel<input id="titel"></label>
+  <label>Album<input id="albumfeld" list="albumliste" placeholder="z. B. Reisen"></label><datalist id="albumliste"></datalist>
+  <label>Beschreibung<textarea id="beschr" rows="3"></textarea></label>
+  <div class="reihe"><button id="loeschen">Löschen</button><button id="zu">Schliessen</button></div></dialog>
+<dialog id="show" class="vollbild"><img id="sbild" alt=""><p id="sinfo"></p>
+  <div class="reihe"><button id="sz" aria-label="Zurück">‹</button><button id="sp">⏸</button><button id="sw" aria-label="Weiter">›</button><button id="sx">✕</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
 <script src="lessons.js"></script>
 <script src="app.js"></script>
