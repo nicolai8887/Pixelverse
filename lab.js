@@ -68,3 +68,24 @@ $("stat").onchange=async ev=>{
 const gleich=()=>{const N=+$("ga").value,d=+$("gz").value;if(!(N>0&&d>0))return;
   $("gout").innerHTML=[1.4,1.8,2.8,4,5.6,8,11,16].map(n=>{const den=d*(N/n)**2;return `<div class="zeile"><span class="mono">f/${n}</span><b>${den>=1?"1/"+Math.round(den)+" s":(1/den).toFixed(1)+" s"}</b></div>`}).join("")+'<p class="erkl">Alle Paare belichten gleich hell. Du entscheidest, ob dir Schärfentiefe oder Bewegung wichtiger ist.</p>'};
 $("ga").oninput=$("gz").oninput=gleich;gleich();
+
+/* Licht-Planer */
+$("ld").value=new Date().toISOString().slice(0,10);
+function licht(){
+  const lat=+$("lb").value,lon=+$("ll").value,[y,m,d]=$("ld").value.split("-").map(Number);if(!y)return;
+  const rad=Math.PI/180,tag=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(tag-1);
+  const eot=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+  const dk=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+  const zeit=w=>{const c=(Math.sin(w*rad)-Math.sin(lat*rad)*Math.sin(dk))/(Math.cos(lat*rad)*Math.cos(dk));if(Math.abs(c)>1)return null;const H=Math.acos(c)/rad*4,mi=720-4*lon-eot;return[mi-H,mi+H]};
+  const p=(a,i)=>a?new Date(Date.UTC(y,m-1,d)+a[i]*6e4).toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"}):"–";
+  const s0=zeit(-.833),g6=zeit(6),b4=zeit(-4),b8=zeit(-8);
+  const z=[["Blaue Stunde morgens",p(b8,0),p(b4,0)],["Goldene Stunde morgens",p(s0,0),p(g6,0)],["Goldene Stunde abends",p(g6,1),p(s0,1)],["Blaue Stunde abends",p(b4,1),p(b8,1)]];
+  $("lout").innerHTML=`<p class="erkl">Sonnenaufgang ${p(s0,0)}, Sonnenuntergang ${p(s0,1)} (Zeitzone deines Geräts)</p>`+z.map(r=>`<div class="zeile"><span>${r[0]}</span><b class="mono">${r[1]} – ${r[2]}</b></div>`).join("");
+}
+["lb","ll","ld"].forEach(id=>$(id).oninput=licht);licht();
+$("lgeo").onclick=()=>navigator.geolocation&&navigator.geolocation.getCurrentPosition(q=>{$("lb").value=q.coords.latitude.toFixed(2);$("ll").value=q.coords.longitude.toFixed(2);licht()});
+/* Rechner */
+const druck=()=>{const b=+$("pb").value,h=+$("ph").value;if(!(b>0&&h>0))return;const cm=(px,d)=>(px/d*2.54).toFixed(0);
+  $("pout").textContent=`${(b*h/1e6).toFixed(1)} Megapixel. Bei 300 dpi: ${cm(b,300)} × ${cm(h,300)} cm (Fotobuch). Bei 150 dpi: ${cm(b,150)} × ${cm(h,150)} cm (Poster).`};
+const sterne=()=>{const f=+$("rsf").value*+$("rsc").value;if(!(f>0))return;$("sout").textContent=`Maximal ${(500/f).toFixed(1)} s belichten, sonst werden Sterne zu Strichen.`};
+["pb","ph"].forEach(id=>$(id).oninput=druck);["rsf","rsc"].forEach(id=>$(id).oninput=sterne);druck();sterne();

@@ -7,8 +7,8 @@ let fort=laden("fortschritt",{}),aufg=laden("aufgaben",{}),stats=laden("stats",{
 
 function gehe(t){
   document.querySelectorAll("#menue button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
-  ["start","academy","lab","portfolio","glossar","profil"].forEach(s=>$(s).hidden=s!==t);
-  if(t==="start")start();if(t==="profil")profil();if(t==="academy")liste();
+  ["start","academy","lab","challenges","portfolio","glossar","profil"].forEach(s=>$(s).hidden=s!==t);
+  if(t==="start")start();if(t==="profil")profil();if(t==="academy")liste();if(t==="challenges")challenges();
   scrollTo(0,0);
 }
 $("menue").onclick=e=>{const b=e.target.closest("button");if(b)gehe(b.dataset.t)};
@@ -19,14 +19,14 @@ function start(){
   $("weiter").textContent=next<0?"Alle Lektionen geschafft ✓":(f?"Weiterlernen: ":"Kurs starten: ")+LEKT[next].t;
   $("weiter").onclick=()=>{gehe("academy");oeffne(next<0?0:next)};
   $("fb").style.width=100*f/n+"%";$("ft").textContent=`${f} von ${n} Lektionen abgeschlossen`;
-  $("kacheln").innerHTML=[["academy","Academy",`${n} Lektionen mit Quiz, Übungen und Fotoaufgaben`,"Lernen"],["lab","Frame Lab","EXIF, Histogramm, Vergleich und Rechner","Analysieren"],["portfolio","Portfolio",`${anzFotos} Fotos in Alben, mit Diashow`,"Zeigen"],["glossar","Glossar",`${GLOS.length} Begriffe von Blende bis Bokeh`,"Nachschlagen"]]
-    .map(([t,h,x,k])=>`<button class="kachel" data-t="${t}"><span class="mono">${k}</span><h3>${h}</h3><p>${x}</p><span class="pfeil">→</span></button>`).join("");
+  $("kacheln").innerHTML=[["academy","Academy",`${n} Lektionen mit Quiz, Übungen und Fotoaufgaben`,"Lernen"],["lab","Frame Lab","EXIF, Histogramm, Vergleich und Rechner","Analysieren"],["portfolio","Portfolio",`${anzFotos} Fotos in Alben, mit Diashow`,"Zeigen"],["challenges","Challenges","30 Fotoaufgaben, vom Linien-Motiv bis zum Lieblingsfoto","Üben"],["glossar","Glossar",`${GLOS.length} Begriffe von Blende bis Bokeh`,"Nachschlagen"]]
+    .map(([t,h,x,k])=>`<button class="kachel" data-t="${t}"><span class="ikon">${IKON[t]}</span><span class="mono">${k}</span><h3>${h}</h3><p>${x}</p><span class="pfeil">→</span></button>`).join("");
 }
 
 function profil(){
   const f=Object.keys(fort).length,a=Object.keys(aufg).length,tot=stats.ja+stats.nein;
   const z=(v,l)=>`<div class="zahl"><b>${v}</b><small>${l}</small></div>`;
-  $("profil").innerHTML=`<h2>Dein Profil</h2><div class="zahlen">${z(f+"/"+LEKT.length,"Lektionen")}${z(a+"/"+LEKT.length,"Fotoaufgaben")}${z(tot?Math.round(100*stats.ja/tot)+" %":"–","Quiz richtig")}${z(anzFotos,"Portfolio-Fotos")}${z(stats.best?stats.best+"/10":"–","Bester Abschlusstest")}</div><h2>Lektionen</h2>`+
+  $("profil").innerHTML=`<h2>Dein Profil</h2><div class="zahlen">${z(f+"/"+LEKT.length,"Lektionen")}${z(a+"/"+LEKT.length,"Fotoaufgaben")}${z(tot?Math.round(100*stats.ja/tot)+" %":"–","Quiz richtig")}${z(anzFotos,"Portfolio-Fotos")}${z(Object.keys(chall).length+"/30","Challenges")}${z(stats.best?stats.best+"/10":"–","Bester Abschlusstest")}</div><h2>Lektionen</h2>`+
   LEKT.map((l,i)=>`<div class="zeile"><span>${i+1}. ${l.t}</span><span class="mono">${fort[i]?"Quiz ✓":"Quiz –"} · ${aufg[i]?"Aufgabe ✓":"Aufgabe –"}</span></div>`).join("");
 }
 
@@ -106,4 +106,23 @@ $("gsuche").oninput=glossar;glossar();
 $("theme").onclick=()=>{const d=document.documentElement,dunkel=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
   d.dataset.theme=dunkel?"light":"dark";try{localStorage.setItem("pixelverse-theme",d.dataset.theme)}catch(e){}};
 try{const th=localStorage.getItem("pixelverse-theme");if(th)document.documentElement.dataset.theme=th}catch(e){}
+const IKON={academy:'<svg viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h5z"/></svg>',lab:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>',challenges:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',portfolio:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>',glossar:'<svg viewBox="0 0 24 24"><path d="M4 20L9 6l5 14M6 15h6M18 9v11"/></svg>'};
+const CH=["Linien", "Spiegelung", "Schatten", "Gelb", "Nahaufnahme", "Porträt am Fenster", "Drittel-Regel", "Wasser", "Lächeln", "Texturen", "Goldene Stunde", "Symmetrie", "Mitzieher", "Vogelperspektive", "Froschperspektive", "Rahmen im Bild", "Minimalismus", "Silhouette", "Strassenszene", "Essen", "Architektur", "Natur im Detail", "Gegenlicht", "Schwarzweiss", "Bokeh", "Muster", "Himmel", "Nacht", "Hände", "Dein Lieblingsfoto"];let chall=laden("challenge",{});
+function challenges(){const n=Object.keys(chall).length,next=CH.findIndex((_,i)=>!chall[i]);
+  $("cinfo").textContent=n>=CH.length?"Geschafft! Alle 30 Themen sind fotografiert.":`${n} von ${CH.length} geschafft. Als Nächstes: Tag ${next+1}, ${CH[next]}.`;
+  $("cbar").style.width=100*n/CH.length+"%";
+  $("cgrid").innerHTML=CH.map((t,i)=>`<button class="ctag${chall[i]?" fertig":""}" data-i="${i}" aria-pressed="${!!chall[i]}"><span class="mono">TAG ${i+1}</span><b>${chall[i]?"✓ ":""}${t}</b></button>`).join("")}
+$("cgrid").onclick=e=>{const b=e.target.closest(".ctag");if(!b)return;const i=+b.dataset.i;if(chall[i])delete chall[i];else chall[i]=true;sichere("challenge",chall);challenges()};
+const SP=[["Porträt", "A", "f/1.8–2.8", "1/200", "100–400", "Fokus aufs Auge, weiches Licht"], ["Landschaft", "A", "f/8–11", "1/125", "100", "Horizont auf ein Drittel, Stativ"], ["Sport und Tiere", "S", "offen", "1/1000 oder kürzer", "400–3200", "AF-C und Serienbild"], ["Strasse", "A", "f/5.6–8", "1/250", "200–800", "Voreinstellen und schnell sein"], ["Nacht mit Stativ", "M", "f/2.8–4", "2–15 s", "100–800", "Selbstauslöser gegen Wackeln"], ["Sterne", "M", "offenste", "500er-Regel", "1600–6400", "Manuell auf einen Stern fokussieren"], ["Makro", "A", "f/8–11", "1/200", "100–400", "Stativ, sehr genau fokussieren"], ["Drinnen am Fenster", "A", "f/2–2.8", "1/100", "400–1600", "Nah ans Fenster, Motiv seitlich beleuchten"]];
+$("spick").innerHTML="<thead><tr>"+["Situation","Modus","Blende","Zeit","ISO","Tipp"].map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>"+SP.map(r=>"<tr>"+r.map(x=>`<td>${x}</td>`).join("")+"</tr>").join("")+"</tbody>";
+const sucheItems=()=>[...LEKT.map((l,i)=>({t:l.t,k:"Lektion",a:()=>{gehe("academy");oeffne(i)}})),...GLOS.map(([b])=>({t:b,k:"Glossar",a:()=>{gehe("glossar");$("gsuche").value=b;glossar()}})),
+  ...["Schärfentiefe-Rechner","Histogramm und EXIF","Licht-Planer","Druckgrösse-Rechner","Foto-Vergleich","Gleichwertige Belichtung"].map(t=>({t,k:"Werkzeug",a:()=>gehe("lab")})),
+  {t:"Portfolio",k:"Bereich",a:()=>gehe("portfolio")},{t:"30-Tage-Challenge",k:"Bereich",a:()=>gehe("challenges")},{t:"Einstellungen nach Situation",k:"Spickzettel",a:()=>gehe("glossar")}];
+function sucheZeigen(){const q=$("sq").value.toLowerCase(),l=sucheItems().filter(x=>x.t.toLowerCase().includes(q)).slice(0,8);
+  $("sres").innerHTML=l.map((x,i)=>`<button data-i="${i}"><span>${x.t}</span><small>${x.k}</small></button>`).join("")||'<p class="sub" style="padding:12px">Nichts gefunden.</p>';
+  $("sres").onclick=e=>{const b=e.target.closest("button");if(b){$("suchdlg").close();l[+b.dataset.i].a()}}}
+$("sbtn").onclick=()=>{$("suchdlg").showModal();$("sq").value="";sucheZeigen();$("sq").focus()};
+$("sq").oninput=sucheZeigen;$("sq").onkeydown=e=>{if(e.key==="Enter"){const b=$("sres").querySelector("button");if(b)b.click()}};
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="k"){e.preventDefault();$("sbtn").click()}});
+addEventListener("scroll",()=>{$("lese").style.width=100*scrollY/Math.max(1,document.body.scrollHeight-innerHeight)+"%"});
 start();

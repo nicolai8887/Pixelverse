@@ -94,3 +94,19 @@ dialog label{margin-top:8px}.reihe{display:flex;gap:8px;margin-top:12px}
 main{padding-bottom:72px;min-height:80vh}.fuss{border-top:1px solid var(--rand);padding:22px 0;color:var(--mute);font-size:.9rem}
 [hidden]{display:none!important}
 @media(max-width:820px){.hero{grid-template-columns:1fr;gap:32px;padding:36px 0}.logo{font-size:1rem}.kopf .wrap{gap:10px}.gl{flex-direction:column;gap:2px}}
+
+#lese{position:fixed;top:0;left:0;height:3px;width:0;background:var(--akz);z-index:20}
+section:not([hidden]){animation:ein .35s ease}@keyframes ein{from{opacity:0;translate:0 8px}}
+@media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none}}
+.ikon svg{width:28px;height:28px;fill:none;stroke:var(--akz);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:14px}
+.kachel h3{margin-top:10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ctag{text-align:left;background:var(--karte);border:1px solid var(--rand);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:92px}
+.ctag:hover{border-color:var(--ink)}.ctag.fertig{background:color-mix(in srgb,var(--ok) 12%,var(--karte));border-color:var(--ok)}
+.tabelle{overflow-x:auto;border:1px solid var(--rand);border-radius:12px;background:var(--karte)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--rand);white-space:nowrap}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}td:last-child{white-space:normal;min-width:200px}tr:last-child td{border:0}td:first-child{font-weight:700}
+dialog.palette{width:min(92vw,560px);padding:0;margin-top:12vh;overflow:hidden}
+.palette input{border:0;border-bottom:1px solid var(--rand);border-radius:0;padding:16px 18px;font-size:1.05rem}
+#sres button{display:flex;justify-content:space-between;width:100%;padding:12px 18px;border:0;background:none;text-align:left}
+#sres button:hover,#sres button:focus-visible{background:var(--bg)}

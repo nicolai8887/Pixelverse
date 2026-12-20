@@ -9,14 +9,15 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="lese"></div>
 <header class="kopf"><div class="wrap">
   <a class="logo" href="./"><i></i>Pixelverse</a>
   <nav id="menue" aria-label="Hauptmenü">
     <button data-t="start" aria-selected="true">Start</button><button data-t="academy" aria-selected="false">Academy</button>
-    <button data-t="lab" aria-selected="false">Frame Lab</button><button data-t="portfolio" aria-selected="false">Portfolio</button>
+    <button data-t="lab" aria-selected="false">Frame Lab</button><button data-t="challenges" aria-selected="false">Challenges</button><button data-t="portfolio" aria-selected="false">Portfolio</button>
     <button data-t="glossar" aria-selected="false">Glossar</button><button data-t="profil" aria-selected="false">Profil</button>
   </nav>
-  <button id="theme" class="icon" aria-label="Hell oder dunkel umschalten">◐</button>
+  <button id="sbtn" class="icon" aria-label="Suchen (Strg+K)">⌕</button><button id="theme" class="icon" aria-label="Hell oder dunkel umschalten">◐</button>
 </div></header>
 <main class="wrap">
 <section id="start">
@@ -51,7 +52,13 @@
     <label>Abstand (m)<input id="rs" type="number" value="2" min="0.1" step="0.1"></label>
     <label>Sensor<select id="rc"><option value="0.03">Vollformat</option><option value="0.02">APS-C</option><option value="0.015">Micro 4/3</option><option value="0.006">Smartphone</option></select></label>
   </div><p class="urteil mono" id="rout"></p></div>
-<h2>Gleichwertige Belichtung</h2>
+<h2>Licht-Planer</h2>
+  <div class="karte"><div class="raster"><label>Breitengrad<input id="lb" type="number" step="0.01" value="47.37"></label><label>Längengrad<input id="ll" type="number" step="0.01" value="8.54"></label><label>Datum<input id="ld" type="date"></label></div>
+  <button class="knopf" id="lgeo" style="margin-top:12px">Meinen Standort verwenden</button><div id="lout"></div></div>
+  <h2>Rechner</h2>
+  <div class="karte"><h4>Druckgrösse</h4><div class="raster"><label>Breite (px)<input id="pb" type="number" value="6000"></label><label>Höhe (px)<input id="ph" type="number" value="4000"></label></div><p class="urteil" id="pout"></p>
+  <h4 style="margin-top:18px">Sterne: 500er-Regel</h4><div class="raster"><label>Brennweite (mm)<input id="rsf" type="number" value="24"></label><label>Sensor<select id="rsc"><option value="1">Vollformat</option><option value="1.5">APS-C</option><option value="2">Micro 4/3</option></select></label></div><p class="urteil" id="sout"></p></div>
+  <h2>Gleichwertige Belichtung</h2>
   <div class="karte"><div class="raster"><label>Blende f/<input id="ga" type="number" value="2.8" step="0.1" min="1"></label><label>Zeit 1/<input id="gz" type="number" value="250" min="1"></label></div><div id="gout"></div></div>
   <h2>Foto-Vergleich</h2>
   <div class="karte"><div class="raster"><label>Foto A<input type="file" id="va" accept="image/*"></label><label>Foto B<input type="file" id="vb" accept="image/*"></label></div>
@@ -59,13 +66,14 @@
   <h2>Meine Aufnahme-Statistik</h2>
   <div class="karte"><label>Mehrere Originalfotos auswählen<input type="file" id="stat" accept="image/*" multiple></label><div id="statout"></div></div>
 </section>
+<section id="challenges" hidden><h2>30-Tage-Foto-Challenge</h2><p class="sub" id="cinfo"></p><div class="bar" style="margin:14px 0"><i id="cbar"></i></div><div class="cgrid" id="cgrid"></div></section>
 <section id="portfolio" hidden>
   <div class="kopfzeile"><h2>Portfolio</h2><button class="knopf" id="diashow">▶ Diashow</button></div>
   <label class="drop"><input type="file" id="pfoto" accept="image/*" multiple>🖼️ Fotos hinzufügen<br><small>Gespeichert nur in diesem Browser, verkleinert auf 1600 px. Neue Fotos landen im gewählten Album.</small></label>
   <div class="chips" id="chips"></div>
   <div class="galerie" id="galerie"></div>
 </section>
-<section id="glossar" hidden><h2>Glossar</h2><input id="gsuche" type="search" placeholder="Begriff suchen" aria-label="Glossar durchsuchen"><div id="gliste"></div></section>
+<section id="glossar" hidden><h2>Glossar</h2><input id="gsuche" type="search" placeholder="Begriff suchen" aria-label="Glossar durchsuchen"><div id="gliste"></div><h2>Einstellungen nach Situation</h2><div class="tabelle"><table id="spick"></table></div></section>
 <section id="profil" hidden></section>
 </main>
 <footer class="fuss"><div class="wrap">Pixelverse · Fortschritt und Fotos bleiben in diesem Browser gespeichert.</div></footer>
@@ -76,6 +84,7 @@
   <div class="reihe"><button id="loeschen">Löschen</button><button id="zu">Schliessen</button></div></dialog>
 <dialog id="show" class="vollbild"><img id="sbild" alt=""><p id="sinfo"></p>
   <div class="reihe"><button id="sz" aria-label="Zurück">‹</button><button id="sp">⏸</button><button id="sw" aria-label="Weiter">›</button><button id="sx">✕</button></div></dialog>
+<dialog id="suchdlg" class="palette"><input id="sq" placeholder="Lektion, Begriff oder Werkzeug suchen" aria-label="Suche"><div id="sres"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
 <script src="lessons.js"></script>
 <script src="app.js"></script>
