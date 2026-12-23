@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,9 +7,7 @@
 <meta name="description" content="Fotografie-Academy, Bildanalyse-Labor und Portfolio an einem Ort.">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#0d0e10);--karte:light-dark(#fff,#16171a);--ink:light-dark(#111214,#f1f1ef);
---mute:light-dark(#60636b,#9a9da5);--rand:light-dark(#e2e2de,#26282d);--akz:light-dark(#2340d8,#8fa3ff);--onakz:light-dark(#fff,#0d0e10);
---ok:light-dark(#17803d,#5fd08d);--fehl:light-dark(#c0261d,#ff8a80);--sw:light-dark(#111214,#f1f1ef);--onsw:light-dark(#fff,#0d0e10)}
+:root{color-scheme:dark light;--bg:light-dark(#f4f5f8,#14161a);--karte:light-dark(#fff,#1c1f25);--ink:light-dark(#14161a,#eceef2);--mute:light-dark(#5d6573,#98a0ad);--rand:light-dark(#e2e5ea,#2a2f38);--akz:light-dark(#4553e8,#8c98ff);--onakz:light-dark(#fff,#14161a);--ok:light-dark(#17803d,#5fd08d);--fehl:light-dark(#c0261d,#ff8a80);--sw:var(--ink);--onsw:var(--bg)}
 html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -32,7 +30,7 @@ input,select,textarea{background:var(--bg);border:1px solid var(--rand);border-r
 #menue button:hover{color:var(--ink)}#menue button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .icon{background:none;border:1px solid var(--rand);border-radius:8px;width:38px;height:38px;flex:none;font-size:1.1rem}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:64px 0 48px}
-.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);margin:14px 0 18px;letter-spacing:-.04em}
+.hero h1{font-size:clamp(2.4rem,4.8vw,3.8rem);margin:14px 0 18px;letter-spacing:-.04em}
 .lead{font-size:1.15rem;color:var(--mute);max-width:46ch;margin:0 0 26px}
 .cta,.knopf{background:var(--sw);color:var(--onsw);border:0;border-radius:10px;padding:13px 22px;font-weight:700}
 .cta:hover,.knopf:hover{background:var(--akz);color:var(--onakz)}
@@ -102,7 +100,7 @@ dialog label{margin-top:8px}.reihe{display:flex;gap:8px;margin-top:12px}
 .balken i{height:8px;border-radius:4px;background:var(--akz);min-width:2px}.balken b{text-align:right}
 main{padding-bottom:72px;min-height:80vh}.fuss{border-top:1px solid var(--rand);padding:22px 0;color:var(--mute);font-size:.9rem}
 [hidden]{display:none!important}
-@media(max-width:820px){.hero{grid-template-columns:1fr;gap:32px;padding:36px 0}.logo{font-size:1rem}.kopf .wrap{gap:10px}.gl{flex-direction:column;gap:2px}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:32px;padding:36px 0}.logo{font-size:1rem}.kopf .wrap{gap:10px;flex-wrap:wrap;height:auto;padding-top:10px}.logo{flex:1}.icon{order:2}#menue{order:3;width:100%;margin-left:0;padding-bottom:8px}.gl{flex-direction:column;gap:2px}}
 
 #lese{position:fixed;top:0;left:0;height:3px;width:0;background:var(--akz);z-index:20}
 section:not([hidden]){animation:ein .35s ease}@keyframes ein{from{opacity:0;translate:0 8px}}
@@ -132,43 +130,72 @@ dialog.palette{width:min(92vw,560px);padding:0;margin-top:12vh;overflow:hidden}
 .heat{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;grid-auto-columns:14px;gap:4px;overflow-x:auto}.heat i{background:var(--rand);border-radius:3px}.heat i.an{background:var(--akz)}
 .abzeichen{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.abz{border:1px dashed var(--rand);border-radius:12px;padding:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
 .abz.an{border:1px solid var(--akz);color:var(--ink);background:var(--karte)}.abz.an b{color:var(--ok)}
+
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:24px}.plan ul{margin:6px 0 0;padding-left:18px}.plan li{margin:3px 0}@media(max-width:700px){.plan{grid-template-columns:1fr}}
+.kap>span{display:flex;align-items:center;gap:10px}.kt{background:none;border:1px solid var(--rand);border-radius:10px;padding:6px 12px;font-size:.85rem;font-weight:500}.kt:hover{border-color:var(--ink)}#notiz{margin-bottom:6px}#hs{width:100%;display:block}
+
+.aktionen{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}#bs{width:100%;max-width:240px;display:block;margin:0 auto}
+
+.kunst{position:absolute;inset:0;width:100%;height:100%}
+.sucher::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.2%,#fff4 0 33.5%,transparent 0 66.5%,#fff4 0 66.8%,transparent 0),linear-gradient(transparent 33.2%,#fff4 0 33.5%,transparent 0 66.5%,#fff4 0 66.8%,transparent 0)}
+.sucher .ecke{border-color:#fff}.sucher .fokus{border-color:#fff}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start}.lside{position:sticky;top:88px;margin-top:70px}
+.stufen{list-style:none;padding:0;margin:12px 0}.stufen li{display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--mute)}
+.stufen li::before{content:"";width:16px;height:16px;border:2px solid var(--rand);border-radius:50%;flex:none}.stufen li.ok{color:var(--ink)}.stufen li.ok::before{background:var(--ok);border-color:var(--ok)}
+@media(max-width:900px){.lgrid{grid-template-columns:1fr}.lside{display:none}}
+.gverb{display:none!important}#labnav{margin-top:6px}
+
+.app{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100vh}
+.seite{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px;border-right:1px solid var(--rand);background:var(--karte);overflow:auto}
+.seite .logo{padding:0 8px}#menue{display:flex;flex-direction:column;gap:2px;margin:22px 0;overflow:visible}#menue button{text-align:left;width:100%;padding:10px 12px}
+.mgruppe{font:500 .7rem "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--mute);margin:18px 12px 6px}
+.seitenfuss{margin-top:auto;display:flex;gap:8px;padding:0 8px}.inhalt{padding:0 40px 72px;max-width:1240px;width:100%}
+.banner{position:relative;margin:28px 0 20px;border-radius:18px;overflow:hidden;min-height:230px;display:flex;align-items:flex-end}.banner .kunst{position:absolute;inset:0;width:100%;height:100%}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14161acc,transparent 75%)}.bt{position:relative;z-index:1;padding:28px;color:#fff}.bt .mono{color:#ffffffbb}.bt h1{font-size:clamp(2rem,4vw,3rem);margin:6px 0 16px;color:#fff}
+.knopf2{background:#ffffff22;border:1px solid #ffffff44;color:inherit;border-radius:10px;padding:12px 18px;font-weight:700;backdrop-filter:blur(6px)}.inhalt .knopf2{background:none;border-color:var(--rand);color:var(--ink)}.banner .knopf2{color:#fff}
+.dgrid,.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.dgrid h3{margin:8px 0}.liste{margin:8px 0 0;padding-left:18px}.liste li{margin:3px 0}
+.strip{display:flex;gap:6px;margin-top:10px}.strip img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+.filterzeile{display:grid;grid-template-columns:2fr repeat(4,1fr) auto;gap:8px;align-items:center;margin:14px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.fgrid button{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--karte);aspect-ratio:1}
+.fgrid img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .3s}.fgrid button:hover img{scale:1.04}.fgrid i{position:absolute;top:8px;right:10px;color:#ffd24a;font-style:normal;text-shadow:0 1px 4px #000}
+.fgrid span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;text-align:left;font-size:.85rem;color:#fff;background:linear-gradient(transparent,#000b)}
+#fbox{width:min(96vw,980px)}.fdet{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.fdet img{max-height:56vh;object-fit:contain;background:#000;width:100%}.fform{display:flex;flex-direction:column;gap:8px}
+#fexif{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:.9rem;max-height:30vh;overflow:auto}#fexif .gruppe{grid-column:1/-1;font:500 .7rem "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--akz);margin-top:8px}#fexif dd:empty{display:none}.fehlt{color:var(--mute);font-weight:400}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}.gkarte{text-align:left;background:var(--karte);border:1px solid var(--rand);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}.gkarte:hover{border-color:var(--akz)}.gkarte.arch{opacity:.55}
+.gcover{aspect-ratio:4/3;background:var(--bg);border-radius:8px;overflow:hidden;display:grid;place-items:center;margin-bottom:6px}.gcover img{width:100%;height:100%;object-fit:cover}
+.marke{align-self:flex-start;font-size:.75rem;padding:2px 10px;border-radius:99px;background:var(--rand)}.st-oeffentlich{background:#17803d33;color:var(--ok)}.st-unlisted{background:#c58b0033}.st-entwurf{background:#8c98ff33}
+.gkopf{margin:14px 0 18px}.gkopf label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mute);gap:4px;margin-top:10px}.gneu{margin:14px 0}
+.gal{margin:20px 0}.gal.raster{display:grid;grid-template-columns:repeat(var(--sp),1fr);gap:var(--ab)}.gal.raster img{aspect-ratio:1;object-fit:cover}.gal.masonry{columns:var(--sp);column-gap:var(--ab)}.gal.masonry .gitem{margin-bottom:var(--ab);break-inside:avoid}
+.gitem{position:relative}.gitem img{width:100%;display:block;border-radius:6px;cursor:zoom-in}.gtools{position:absolute;top:6px;right:6px;display:flex;gap:4px;opacity:0;transition:opacity .15s}.gitem:hover .gtools,.gitem:focus-within .gtools{opacity:1}
+.gtools button{background:#000a;color:#fff;border:0;border-radius:6px;padding:4px 8px}
+#gpick{width:min(94vw,820px)}.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;max-height:60vh;overflow:auto;margin:12px 0}.pgrid button{padding:0;border:3px solid transparent;border-radius:8px;overflow:hidden;aspect-ratio:1;background:none}.pgrid button.an{border-color:var(--akz)}.pgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.vollbild{overflow:hidden}#sbild{transition:transform .25s;cursor:zoom-in}#sbild.zoom{transform:scale(2);cursor:zoom-out}#sspeed{width:auto;flex:none}
+.cbuehne{position:relative;display:inline-block;max-width:100%;margin-top:12px}.cbuehne img{display:block;max-width:100%;max-height:70vh;border-radius:8px}#csvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#csvg line,#csvg polyline{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px #000)}
+.sflex{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}.sbuehne{flex:1 1 300px;cursor:crosshair}.sbuehne img{width:100%;border-radius:8px;display:block}.lupe{width:260px;height:260px;border:1px solid var(--rand);border-radius:12px;background-repeat:no-repeat;background-color:#000}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.sbox{overflow:auto;max-height:50vh;border-radius:8px;background:#000}.sbox img{width:100%;display:block;max-width:none}.diff td{color:var(--akz);font-weight:700}
+@media(max-width:900px){.app{display:block}.seite{position:sticky;z-index:5;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 14px}.seite .logo{flex:1}.seitenfuss{margin:0;order:2}#menue{order:3;flex-direction:row;overflow-x:auto;width:100%;margin:8px 0 0}#menue button{width:auto}.mgruppe{display:none}.inhalt{padding:0 16px 72px}.filterzeile{grid-template-columns:1fr 1fr}.fdet{grid-template-columns:1fr}.banner{min-height:190px}}
+
+.ziel{border-left:3px solid var(--akz);padding:6px 16px;margin:16px 0;background:var(--karte);border-radius:0 10px 10px 0}.ziel p{margin:4px 0 0!important}
+.kurs{margin:16px 0 8px}.kurs h3{font-size:1.5rem;margin:8px 0}.kfakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin:14px 0;color:var(--mute);font-size:.92rem}.kfakten b{color:var(--ink)}
+.aufgfoto img{max-width:240px;border-radius:8px;display:block;margin:12px 0}.mopt{display:flex;gap:10px;padding:10px 14px;border:1px solid var(--rand);border-radius:10px;margin:6px 0;background:var(--karte)}.mopt.richtig{border-color:var(--ok)}.mopt.falsch2{border-color:var(--fehl)}.mbtn{margin:6px 0}
 </style>
 </head>
 <body>
 <div id="lese"></div>
-<header class="kopf"><div class="wrap">
-  <a class="logo" href="./"><i></i>Pixelverse</a>
-  <nav id="menue" aria-label="Hauptmenü">
-    <button data-t="start" aria-selected="true">Start</button><button data-t="academy" aria-selected="false">Academy</button>
-    <button data-t="lab" aria-selected="false">Frame Lab</button><button data-t="challenges" aria-selected="false">Challenges</button><button data-t="portfolio" aria-selected="false">Portfolio</button>
-    <button data-t="glossar" aria-selected="false">Glossar</button><button data-t="profil" aria-selected="false">Profil</button>
-  </nav>
-  <button id="sbtn" class="icon" aria-label="Suchen (Strg+K)">⌕</button><button id="theme" class="icon" aria-label="Hell oder dunkel umschalten">◐</button>
-</div></header>
-<main class="wrap">
-<section id="start">
-  <div class="hero">
-    <div class="heroleft">
-      <p class="mono">FOTOGRAFIE · LERNEN · ANALYSIEREN · ZEIGEN</p>
-      <h1>Fotografie verstehen. Schritt für Schritt.</h1>
-      <p class="lead">Eine Academy mit Übungen, ein Labor für deine Bilder und ein Portfolio für deine besten Aufnahmen. An einem Ort.</p>
-      <div class="aktionen"><button class="cta" id="weiter"></button></div>
-      <div class="fortschritt"><div class="bar"><i id="fb"></i></div><small id="ft"></small></div>
-    </div>
-    <div class="sucher" aria-hidden="true"><img class="heroimg" src="hero.jpg" alt="" onerror="this.remove()">
-      <i class="ecke e1"></i><i class="ecke e2"></i><i class="ecke e3"></i><i class="ecke e4"></i><i class="fokus"></i>
-      <span class="exifzeile mono">50 mm · f/1.8 · 1/250 · ISO 100</span></div>
-  </div>
-  <div class="tipp" id="tipp"></div>
-  <div class="kacheln" id="kacheln"></div>
-</section>
+<div class="app"><aside class="seite"><a class="logo" href="./"><i></i>Pixelverse</a>
+<nav id="menue" aria-label="Hauptmenü">
+<button data-t="start" aria-selected="true">Dashboard</button><button data-t="academy" aria-selected="false">Academy</button><button data-t="portfolio" aria-selected="false">Portfolio</button><button data-t="lab" aria-selected="false">Frame Lab</button><button data-t="fotos" aria-selected="false">Meine Fotos</button><button data-t="gear" aria-selected="false">Meine Ausrüstung</button><button data-t="profil" aria-selected="false">Mein Fortschritt</button>
+<span class="mgruppe">MEHR</span><button data-t="challenges" aria-selected="false">Challenges</button><button data-t="glossar" aria-selected="false">Glossar</button><button data-t="settings" aria-selected="false">Einstellungen</button></nav>
+<div class="seitenfuss"><button id="sbtn" class="icon" aria-label="Suchen (Strg+K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></button><button id="theme" class="icon" aria-label="Hell oder dunkel umschalten"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button></div></aside>
+<main class="inhalt">
+<section id="start"><div class="banner"><svg class="kunst" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a67"/><stop offset=".55" stop-color="#e08a5a"/><stop offset="1" stop-color="#f7d9a0"/></linearGradient><filter id="kn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .18 0"/></filter></defs><rect width="400" height="300" fill="url(#hg1)"/><circle cx="270" cy="170" r="34" fill="#fff3c4" opacity=".9"/><path d="M0 200L70 150L120 185L190 130L260 190L330 150L400 195V300H0Z" fill="#46395c" opacity=".7"/><path d="M0 235L80 195L150 230L230 190L320 235L400 205V300H0Z" fill="#2a2342"/><path d="M0 270Q100 245 200 265T400 255V300H0Z" fill="#150f26"/><rect width="400" height="300" filter="url(#kn)"/></svg><div class="bt"><p class="mono" id="datum"></p><h1 id="gruss"></h1><div class="aktionen" id="schnell"></div></div></div><div id="dash"></div></section>
 <section id="academy" hidden></section>
 <section id="lab" hidden>
   <h2>Frame Lab</h2>
   <label class="drop"><input type="file" id="datei" accept="image/*">📷 Foto analysieren<br><small>Das Bild bleibt auf deinem Gerät.</small></label>
   <div id="ergebnis" hidden>
     <div class="vpack" id="vpack"><img id="vorschau" alt="Dein Foto"></div><label class="chk"><input type="checkbox" id="gitter1"> Drittel-Raster über dem Foto zeigen</label><label class="chk"><input type="checkbox" id="bw"> Schwarzweiss ansehen</label>
-    <h2>Aufnahmedaten</h2><div class="karte"><dl id="exif"></dl><p class="erkl" id="exifhinweis"></p></div>
+    <h2>Aufnahmedaten</h2><div class="karte"><dl id="exif"></dl><p class="erkl" id="exifhinweis"></p><div id="exlab"></div></div>
     <h2>Histogramm</h2><canvas id="hist" width="640" height="200" role="img" aria-label="Histogramm"></canvas>
     <div class="karte" id="analyse"></div>
     <div class="karte"><b>Farbpalette</b><div class="swatches" id="pal"></div></div>
@@ -180,7 +207,13 @@ dialog.palette{width:min(92vw,560px);padding:0;margin-top:12vh;overflow:hidden}
     <label>Abstand (m)<input id="rs" type="number" value="2" min="0.1" step="0.1"></label>
     <label>Sensor<select id="rc"><option value="0.03">Vollformat</option><option value="0.02">APS-C</option><option value="0.015">Micro 4/3</option><option value="0.006">Smartphone</option></select></label>
   </div><p class="urteil mono" id="rout"></p></div>
-<h2>Zuschneiden und Export</h2>
+<h2>Belichtungs-Training</h2>
+  <div class="karte"><p class="urteil" id="bszene"></p><div class="raster"><label>Blende<select id="bb"></select></label><label>Zeit<select id="bz"></select></label><label>ISO<select id="bi"></select></label></div>
+  <div class="aktionen"><button class="knopf" id="bprf">Prüfen</button><button class="knopf" id="bneu">Neue Szene</button></div><p class="urteil" id="bout"></p><p class="erkl" id="bpunkte"></p></div>
+  <h2>Kamera-Berater</h2>
+  <div class="karte"><div class="raster"><label>Was fotografierst du?<select id="kq1"><option value="mix">Alles Mögliche</option><option value="tier">Tiere und Sport</option><option value="reise">Reisen und Strasse</option><option value="studio">Porträt und Studio</option></select></label><label>Budget<select id="kq2"><option value="0">bis ca. 500 CHF</option><option value="1">500 bis 1500 CHF</option><option value="2">über 1500 CHF</option></select></label><label>Grösse und Gewicht<select id="kq3"><option value="klein">Sehr wichtig</option><option value="egal">Egal</option></select></label><label>Erfahrung<select id="kq4"><option value="a">Anfänger</option><option value="f">Fortgeschritten</option></select></label></div>
+  <p class="urteil" id="kout"></p><p class="erkl">Grobe Orientierung, keine Kaufberatung. Prüfe aktuelle Modelle und Preise selbst.</p></div>
+  <h2>Zuschneiden und Export</h2>
   <div class="karte"><label>Foto<input type="file" id="zf" accept="image/*"></label>
   <div id="zbox" hidden><div class="raster" style="margin-top:12px"><label>Format<select id="zr"><option value="0">Original</option><option value="1">1:1</option><option value="0.8">4:5</option><option value="1.5">3:2</option><option value="1.7778">16:9</option></select></label><label>Ausschnitt verschieben<input id="zp" type="range" min="0" max="100" value="50"></label><label>Lange Seite (px)<select id="zg"><option value="1080">1080</option><option value="2048" selected>2048</option><option value="0">Original</option></select></label></div>
   <canvas id="zc" class="zcanvas"></canvas><button class="knopf" id="zdl" style="margin-top:12px">Als JPEG speichern</button></div></div>
@@ -193,37 +226,50 @@ dialog.palette{width:min(92vw,560px);padding:0;margin-top:12vh;overflow:hidden}
   <h4 style="margin-top:18px">Sterne: 500er-Regel</h4><div class="raster"><label>Brennweite (mm)<input id="rsf" type="number" value="24"></label><label>Sensor<select id="rsc"><option value="1">Vollformat</option><option value="1.5">APS-C</option><option value="2">Micro 4/3</option></select></label></div><p class="urteil" id="sout"></p></div>
   <h2>Gleichwertige Belichtung</h2>
   <div class="karte"><div class="raster"><label>Blende f/<input id="ga" type="number" value="2.8" step="0.1" min="1"></label><label>Zeit 1/<input id="gz" type="number" value="250" min="1"></label></div><div id="gout"></div></div>
+  <h2>Composition Lab</h2>
+  <div class="karte"><p class="erkl" id="cmsg">Analysiere zuerst ein Foto unter „Analyse“ oder öffne eines aus „Meine Fotos“. Dann kannst du Hilfslinien darüberlegen.</p><div class="chips" id="cg"></div><div class="cbuehne" id="cb" hidden><img id="cimg" alt="Foto mit Hilfslinien"><svg id="csvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div></div>
+  <h2>Sharpness Lab</h2>
+  <div class="karte"><p class="erkl" id="smsg">Analysiere zuerst ein Foto. Dann zeigt die Lupe 100 % der Pixel, und ein Klick misst die Schärfe an dieser Stelle.</p><div class="sflex"><div class="sbuehne" id="sb" hidden><img id="simg" alt="Foto zum Prüfen"></div><div id="slupe" hidden><div class="lupe" id="lupe"></div><p class="urteil" id="swert">Klicke ins Bild, um die Schärfe zu messen.</p></div></div><p class="erkl">Die Schärfe-Zahl taugt nur zum Vergleich ähnlicher Bildbereiche. Bewusst unscharfe Bereiche sind oft gewollt.</p></div>
   <h2>Foto-Vergleich</h2>
   <div class="karte"><div class="raster"><label>Foto A<input type="file" id="va" accept="image/*"></label><label>Foto B<input type="file" id="vb" accept="image/*"></label></div>
-  <div id="vgl" hidden><div class="vbuehne"><img id="ia" alt="Foto A"><img id="ib" alt="Foto B"></div><input type="range" id="vs" min="0" max="100" value="50" aria-label="Wischer zwischen Foto A und B"><p class="erkl">Links siehst du Foto A, rechts Foto B. Zieh den Regler.</p></div></div>
+  <div id="vgl" hidden><div class="vbuehne"><img id="ia" alt="Foto A"><img id="ib" alt="Foto B"></div><input type="range" id="vs" min="0" max="100" value="50" aria-label="Wischer zwischen Foto A und B"><p class="erkl">Links siehst du Foto A, rechts Foto B. Zieh den Regler.</p><h4>Nebeneinander</h4><div class="sbs"><div class="sbox" id="sba"><img id="sia" alt="Foto A"></div><div class="sbox" id="sbb"><img id="sib" alt="Foto B"></div></div><label class="chk">Zoom <input type="range" id="sz2" min="100" max="400" value="100"></label><div id="vtab"></div></div></div>
   <h2>Meine Aufnahme-Statistik</h2>
   <div class="karte"><label>Mehrere Originalfotos auswählen<input type="file" id="stat" accept="image/*" multiple></label><div id="statout"></div></div>
 </section>
-<section id="challenges" hidden><h2>30-Tage-Foto-Challenge</h2><p class="sub" id="cinfo"></p><div class="bar" style="margin:14px 0"><i id="cbar"></i></div><div class="cgrid" id="cgrid"></div></section>
-<section id="portfolio" hidden>
-  <div class="kopfzeile"><h2>Portfolio</h2><button class="knopf" id="diashow">▶ Diashow</button></div>
-  <label class="drop"><input type="file" id="pfoto" accept="image/*" multiple>🖼️ Fotos hinzufügen<br><small>Gespeichert nur in diesem Browser, verkleinert auf 1600 px. Neue Fotos landen im gewählten Album.</small></label>
-  <div class="chips" id="chips"></div>
-  <div class="galerie" id="galerie"></div>
-</section>
-<section id="glossar" hidden><h2>Glossar</h2><input id="gsuche" type="search" placeholder="Begriff suchen" aria-label="Glossar durchsuchen"><button class="knopf" id="lkstart" style="margin-left:10px">Lernkarten starten</button><div class="karte lk" id="lk" hidden><p class="mono" id="lkz"></p><button class="lkkarte" id="lkk"></button><div class="reihe"><button id="lkn">Nochmal</button><button id="lkj">Gewusst</button></div></div><div id="gliste"></div><h2>Einstellungen nach Situation</h2><div class="tabelle"><table id="spick"></table></div></section>
+<section id="challenges" hidden><h2>30-Tage-Foto-Challenge</h2><p class="sub" id="cinfo"></p><div class="bar" style="margin:14px 0"><i id="cbar"></i></div><div class="cgrid" id="cgrid"></div>
+<h2>Meine Foto-Spots</h2><div class="karte"><div class="raster"><label>Ort<input id="spo" placeholder="z. B. Rheinfall"></label><label>Beste Zeit<input id="spz" placeholder="z. B. Sonnenaufgang im Herbst"></label><label>Notiz<input id="spn" placeholder="Parkplatz, Stativ erlaubt?"></label></div>
+<button class="knopf" id="spadd" style="margin-top:12px">Spot speichern</button><div id="splist"></div></div></section>
+<section id="portfolio" hidden></section>
+<section id="fotos" hidden><div class="kopfzeile"><h2>Meine Fotos</h2><label class="cta">Fotos hochladen<input type="file" id="fup" accept="image/*" multiple hidden></label></div>
+<div class="filterzeile"><input id="fsuche" type="search" placeholder="Titel oder Schlagwort" aria-label="Suchen"><select id="fkam" aria-label="Kamera"></select><select id="fobj" aria-label="Objektiv"></select><select id="fkat" aria-label="Kategorie"></select><select id="fsort" aria-label="Sortierung"><option value="neu">Neueste zuerst</option><option value="alt">Älteste zuerst</option><option value="name">Name A bis Z</option></select><label class="chk"><input type="checkbox" id="ffav"> Nur Favoriten</label></div>
+<p class="erkl" id="finfo"></p><div class="fgrid" id="fgrid"></div>
+<p class="erkl">Hinweis: Gespeichert werden eine Webversion (2000 px) und eine Vorschau in diesem Browser. Deine Originaldateien bleiben bei dir.</p></section>
+<section id="gear" hidden><div class="kopfzeile"><h2>Meine Ausrüstung</h2><button class="knopf2" id="gbsp">Beispielprofil laden</button></div>
+<div class="statgrid"><div class="karte"><h3>Kameras</h3><div class="raster"><label>Hersteller<input id="gk1"></label><label>Modell<input id="gk2"></label><label>Sensorformat<select id="gk3"><option>Vollformat</option><option selected>APS-C</option><option>Micro 4/3</option><option>Mittelformat</option><option>Sonstiges</option></select></label><label>Auflösung (MP)<input id="gk4" type="number"></label><label>Kaufdatum<input id="gk5" type="date"></label><label>Notizen<input id="gk6"></label></div><button class="knopf" id="gka" style="margin:10px 0">Kamera hinzufügen</button><div id="gkl"></div></div>
+<div class="karte"><h3>Objektive</h3><div class="raster"><label>Hersteller<input id="go1"></label><label>Modell<input id="go2"></label><label>Brennweite<input id="go3" placeholder="17–70 mm"></label><label>Max. Blende<input id="go4" placeholder="f/2.8"></label><label>Stabilisierung<select id="go5"><option>Nein</option><option>Ja</option></select></label><label>Anschluss<input id="go6" placeholder="Sony E"></label><label>Bewertung (1–5)<input id="go7" type="number" min="1" max="5"></label><label>Notizen<input id="go8"></label></div><button class="knopf" id="goa" style="margin:10px 0">Objektiv hinzufügen</button><div id="gol"></div></div></div>
+<div class="karte"><h3>Weiteres Zubehör</h3><div class="raster"><label>Art<select id="gz1"><option>Stativ</option><option>Filter</option><option>Blitz</option><option>Speicherkarte</option><option>Kameratasche</option><option>Fernauslöser</option><option>Sonstiges</option></select></label><label>Bezeichnung<input id="gz2"></label><label>Notizen<input id="gz3"></label></div><button class="knopf" id="gza" style="margin:10px 0">Hinzufügen</button><div id="gzl"></div></div>
+<h2>Auswertung aus deinen Fotos</h2><div class="statgrid" id="gaus"></div></section>
+<section id="settings" hidden><h2>Einstellungen</h2>
+<div class="karte"><h3>Profil</h3><div class="raster"><label>Anzeigename<input id="en"></label><label>Designmodus<select id="em"><option value="dunkel">Dunkel</option><option value="hell">Hell</option><option value="auto">Wie Gerät</option></select></label><label>Sprache<select disabled><option>Deutsch</option></select></label></div></div>
+<div class="karte"><h3>Öffentliches Portfolio</h3><p class="erkl">Diese Angaben erscheinen in deiner exportierten Portfolio-Webseite.</p><div class="raster"><label>Titel der Seite<input id="ep1" placeholder="z. B. Nico Fotografie"></label><label>Schwerpunkte<input id="ep2" placeholder="Landschaft, Tiere"></label><label>Kontakt (E-Mail oder Link)<input id="ep3"></label></div><label class="chk" style="margin-top:12px"><input type="checkbox" id="ee"> Aufnahmedaten (Kamera, Blende, ISO …) im Portfolio zeigen</label><p class="erkl">GPS-Koordinaten werden nie veröffentlicht. Exportierte Bilder enthalten keine Metadaten.</p><label style="display:block;margin-top:8px;font-size:.85rem;color:var(--mute)">Über mich<textarea id="ep4" rows="3"></textarea></label></div>
+<div class="karte"><h3>Dashboard</h3><label class="chk"><input type="checkbox" data-d="lernen"> Lernübersicht</label><label class="chk"><input type="checkbox" data-d="fotos"> Fotoübersicht</label><label class="chk"><input type="checkbox" data-d="gear"> Ausrüstung</label><label class="chk"><input type="checkbox" data-d="tipp"> Tipp des Tages</label></div>
+<div class="karte"><h3>Daten und Datenschutz</h3><p class="erkl">Alle Daten liegen nur in diesem Browser. Sichere sie regelmässig.</p><button class="knopf" id="esich">Fortschritt sichern</button> <label class="knopf lad">Fortschritt laden<input type="file" id="elad" accept=".json" hidden></label><hr><button class="kt" id="ealles">Alle lokalen Daten löschen</button></div></section>
+<section id="glossar" hidden><h2>Glossar</h2><input id="gsuche" type="search" placeholder="Begriff suchen" aria-label="Glossar durchsuchen"><button class="knopf" id="lkstart" style="margin-left:10px">Lernkarten starten</button><div class="karte lk" id="lk" hidden><p class="mono" id="lkz"></p><button class="lkkarte" id="lkk"></button><div class="reihe"><button id="lkn">Nochmal</button><button id="lkj">Gewusst</button></div></div><div id="gliste"></div><h2>Packlisten</h2><div class="karte"><div class="chips" id="pkchips"></div><div id="pklist"></div></div>
+<h2>Einstellungen nach Situation</h2><div class="tabelle"><table id="spick"></table></div></section>
 <section id="profil" hidden></section>
-</main>
-<footer class="fuss"><div class="wrap">Pixelverse · Fortschritt und Fotos bleiben in diesem Browser gespeichert.</div></footer>
-<dialog id="box"><img id="gross" alt="">
-  <label>Titel<input id="titel"></label>
-  <label>Album<input id="albumfeld" list="albumliste" placeholder="z. B. Reisen"></label><datalist id="albumliste"></datalist>
-  <label>Beschreibung<textarea id="beschr" rows="3"></textarea></label>
-  <div class="reihe"><button id="loeschen">Löschen</button><button id="zu">Schliessen</button></div></dialog>
+</main></div>
+<dialog id="fbox"><div class="fdet"><img id="fimg" alt=""><div class="fform"><label>Titel<input id="ft2"></label><label>Beschreibung<textarea id="fb2" rows="2"></textarea></label><label>Kategorie<input id="fk2" list="kats"></label><datalist id="kats"><option>Landschaft</option><option>Wildlife</option><option>Vögel</option><option>Makro</option><option>Architektur</option><option>Nachtfotografie</option><option>Porträt</option><option>Reisen</option></datalist><label>Schlagwörter (mit Komma)<input id="fs2"></label><label>Zu Galerie hinzufügen<select id="fg2"></select></label><small id="fmsg"></small></div></div><dl id="fexif"></dl>
+<div class="reihe"><button id="ffav2">☆ Favorit</button><button id="flab">Im Frame Lab öffnen</button><button id="floesch">Löschen</button><button id="fzu">Schliessen</button></div></dialog>
+<dialog id="gpick"><h3>Fotos auswählen</h3><div class="pgrid" id="pgrid"></div><div class="reihe"><button id="pok">Fertig</button></div></dialog>
 <dialog id="show" class="vollbild"><img id="sbild" alt=""><p id="sinfo"></p>
-  <div class="reihe"><button id="sz" aria-label="Zurück">‹</button><button id="sp">⏸</button><button id="sw" aria-label="Weiter">›</button><button id="sx">✕</button></div></dialog>
+  <div class="reihe"><select id="sspeed" aria-label="Tempo der Diashow"><option value="2000">Schnell</option><option value="4000" selected>Normal</option><option value="7000">Langsam</option></select><button id="sz" aria-label="Zurück">‹</button><button id="sp">⏸</button><button id="sw" aria-label="Weiter">›</button><button id="sx">✕</button></div></dialog>
 <dialog id="zdlg"><div class="zert" id="zinhalt"></div><label>Name<input id="zname" placeholder="Dein Name"></label><div class="reihe"><button id="zdruck">Drucken</button><button id="zzu">Schliessen</button></div></dialog>
 <dialog id="suchdlg" class="palette"><input id="sq" placeholder="Lektion, Begriff oder Werkzeug suchen" aria-label="Suche"><div id="sres"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
 <script>
 // Hier stehen alle Lektionen. Neue Lektion = neuer Block in dieser Liste.
 const LEKT=[
-{t:"Das Belichtungsdreieck",kap:"Grundlagen",min:"5 Min.",aufgabe:"Fotografiere dasselbe Motiv dreimal mit f/1.8, f/5.6 und f/11 und vergleiche den Hintergrund.",sim:true,txt:[
+{t:"Das Belichtungsdreieck",demo:"blende",kap:"Grundlagen",min:"5 Min.",aufgabe:"Fotografiere dasselbe Motiv dreimal mit f/1.8, f/5.6 und f/11 und vergleiche den Hintergrund.",sim:true,txt:[
 "Drei Einstellungen bestimmen, wie hell dein Foto wird: die Blende (wie weit sich das Objektiv öffnet), die Verschlusszeit (wie lange Licht auf den Sensor fällt) und der ISO-Wert (wie stark das Signal verstärkt wird).",
 "Jede Einstellung hat einen Nebeneffekt. Eine offene Blende (kleine Zahl wie f/1.8) macht den Hintergrund unscharf. Eine lange Zeit lässt Bewegung verwischen. Ein hoher ISO-Wert macht das Bild körnig.",
 "Probier es aus: Ziel ist „gut belichtet“, aber mit dem Nebeneffekt, den du willst."],
@@ -240,7 +286,7 @@ q:[{f:"Welche Brennweite eignet sich klassisch für Porträts?",a:["14 mm","85 m
 "Führende Linien wie Wege, Zäune oder Flüsse lenken den Blick zum Motiv. Schau vor dem Auslösen auch auf den Hintergrund: Ein Schritt zur Seite oder eine andere Höhe räumt oft auf."],
 q:[{f:"Wohin setzt die Drittel-Regel das Hauptmotiv?",a:["Genau in die Mitte","Auf eine Linie oder einen Schnittpunkt","Möglichst an den äussersten Rand"],r:1,e:"Die Schnittpunkte wirken lebendiger als die exakte Mitte."},
 {f:"Wozu dienen führende Linien?",a:["Sie lenken den Blick zum Motiv","Sie machen das Bild schärfer","Sie ersetzen den Hintergrund"],r:0,e:"Linien ziehen den Blick in eine Richtung."}]},
-{t:"Licht verstehen",kap:"Grundlagen",min:"4 Min.",aufgabe:"Fotografiere dasselbe Motiv am Mittag und in der goldenen Stunde und vergleiche die Schatten.",txt:[
+{t:"Licht verstehen",demo:"hist",kap:"Grundlagen",min:"4 Min.",aufgabe:"Fotografiere dasselbe Motiv am Mittag und in der goldenen Stunde und vergleiche die Schatten.",txt:[
 "Gutes Licht macht oft mehr aus als die beste Kamera. Weiches Licht schmeichelt, hartes Licht betont Kontraste und Strukturen.",
 "Die goldene Stunde kurz nach Sonnenaufgang und vor Sonnenuntergang liefert warmes, weiches Licht. Mittagssonne ist hart. Ein bedeckter Himmel wirkt wie eine riesige Softbox und eignet sich gut für Porträts. Im Frame Lab siehst du im Histogramm, ob deine Fotos zu dunkel oder zu hell sind."],
 q:[{f:"Wann ist das Licht oft besonders weich und warm?",a:["Zur Mittagszeit","In der goldenen Stunde","Nachts mit Blitz"],r:1,e:"Die tiefstehende Sonne gibt weiches, warmes Licht."},
@@ -304,64 +350,110 @@ q:[{f:"Wie erzählst du einen Ort?",a:["Mit Überblick, Details und Menschen","M
 "In Schwarzweiss zählen Kontrast, Formen, Texturen und Licht, denn Farbe lenkt nicht mehr ab. Gute Motive haben klare Helligkeitsunterschiede.",
 "Fotografiere in Farbe und im RAW-Format und wandle später um. So kannst du einzelne Farbkanäle gezielt aufhellen oder abdunkeln, etwa den Himmel dunkler machen. Im Frame Lab kannst du dein Foto in Schwarzweiss ansehen."],
 q:[{f:"Worauf kommt es in Schwarzweiss besonders an?",a:["Kontrast, Formen und Texturen","Möglichst viele bunte Farben","Nur auf den ISO-Wert"],r:0,e:"Ohne Farbe tragen Helligkeit und Struktur das Bild."},
-{f:"Warum in Farbe und RAW fotografieren und später umwandeln?",a:["Farbkanäle lassen sich gezielt aufhellen oder abdunkeln","Die Datei wird kleiner","Die Kamera wird dadurch schärfer"],r:0,e:"Die Farbinformation steuert später die Grautöne."}]}];
+{f:"Warum in Farbe und RAW fotografieren und später umwandeln?",a:["Farbkanäle lassen sich gezielt aufhellen oder abdunkeln","Die Datei wird kleiner","Die Kamera wird dadurch schärfer"],r:0,e:"Die Farbinformation steuert später die Grautöne."}]},
+{t:"Perspektive und Tiefe",kap:"Grundlagen",min:"4 Min.",aufgabe:"Fotografiere dasselbe Motiv aus der Hocke, auf Augenhöhe und von oben.",txt:[
+"Perspektive entsteht durch deinen Standpunkt. Von unten (Froschperspektive) wirken Motive gross und mächtig, von oben (Vogelperspektive) klein und überschaubar. Schon ein Schritt in die Hocke ändert die Wirkung.",
+"Tiefe erzeugst du mit Vorder-, Mittel- und Hintergrund, überlappenden Formen und Linien, die ins Bild führen."],
+q:[{f:"Wie wirkt die Froschperspektive?",a:["Das Motiv wirkt gross und mächtig","Das Motiv wirkt klein","Sie ändert nichts"],r:0,e:"Der Blick von unten lässt Motive dominanter erscheinen."},
+{f:"Was erzeugt Tiefe im Bild?",a:["Vorder-, Mittel- und Hintergrund","Nur ein hoher ISO","Ein Hintergrund ohne Ebenen"],r:0,e:"Gestaffelte Ebenen geben dem Bild Raum."}]},
+{t:"Sensor und Objektive",kap:"Grundlagen",min:"4 Min.",aufgabe:"Fotografiere eine Woche lang nur mit einer festen Brennweite und beobachte, wie sich dein Blick verändert.",txt:[
+"Der Sensor fängt das Licht ein. Je grösser er ist, desto mehr Licht sammelt er, was bei wenig Licht oft weniger Rauschen bedeutet. Vollformat ist grösser als APS-C, Micro Four Thirds ist kleiner, Smartphones haben die kleinsten Sensoren.",
+"Festbrennweiten wie 50 mm f/1.8 sind lichtstark und scharf, Zoomobjektive sind flexibel. Die Angabe f/2.8 nennt die grösste Blendenöffnung des Objektivs."],
+q:[{f:"Was bringt ein grösserer Sensor meist?",a:["Mehr Licht und weniger Rauschen bei wenig Licht","Automatisch eine längere Brennweite","Immer einen kleineren Bildwinkel"],r:0,e:"Mehr Fläche sammelt mehr Licht."},
+{f:"Was ist ein Vorteil von Festbrennweiten?",a:["Sie sind oft lichtstark und scharf","Sie lassen sich zoomen","Sie brauchen keinen Fokus"],r:0,e:"Einfacher Aufbau erlaubt grosse Blendenöffnungen."}]},
+{t:"Farbharmonien",kap:"Look und Bearbeitung",min:"4 Min.",aufgabe:"Fotografiere ein Motiv mit einer klaren Akzentfarbe vor neutralem Hintergrund.",txt:[
+"Farben wirken zusammen. Komplementärfarben wie Blau und Orange oder Rot und Grün erzeugen Spannung. Ähnliche Farben nebeneinander wirken ruhig. Eine Akzentfarbe vor neutralem Hintergrund zieht den Blick sofort an.",
+"Warme Farben wirken nah und energisch, kühle Farben fern und ruhig. Die Farbpalette im Frame Lab zeigt dir, welche Farben dein Foto bestimmen."],
+q:[{f:"Welche Farben sind komplementär?",a:["Blau und Orange","Blau und Grün","Rot und Orange"],r:0,e:"Sie liegen im Farbkreis gegenüber."},
+{f:"Wie wirken kühle Farben?",a:["Ruhig und eher fern","Energisch und nah","Gar nicht"],r:0,e:"Blau und Grün treten optisch zurück."}]},
+{t:"Smartphone-Fotografie",kap:"Genres",min:"4 Min.",aufgabe:"Fotografiere mit dem Handy ein Porträt am Fenster, mit Gitternetz und Tippen auf das Gesicht.",txt:[
+"Das Smartphone ist eine gute Kamera, die du immer dabei hast. Reinige die Linse, schalte das Gitternetz für die Drittel-Regel ein und tippe auf das Motiv, um Fokus und Helligkeit zu setzen.",
+"Nutze lieber das Tele-Objektiv als den digitalen Zoom und fotografiere im RAW-Format, wenn dein Gerät es kann. Kleine Sensoren profitieren besonders von gutem Licht."],
+q:[{f:"Wie setzt du Fokus und Helligkeit am Smartphone?",a:["Durch Tippen auf das Motiv","Mit dem Blendenring","Das geht nicht"],r:0,e:"Ein Tipp legt den Messpunkt fest."},
+{f:"Warum ist gutes Licht beim Smartphone so wichtig?",a:["Der kleine Sensor fängt wenig Licht ein","Es hat keinen Sensor","Der digitale Zoom wird dadurch besser"],r:0,e:"Wenig Licht führt schnell zu Rauschen."}]},
+{t:"Bildserien und Storytelling",kap:"Genres",min:"4 Min.",aufgabe:"Erzähle einen Spaziergang in fünf Fotos: Überblick, Detail, Mensch, Höhepunkt und Schluss.",txt:[
+"Ein einzelnes Foto zeigt einen Moment, eine Serie erzählt eine Geschichte. Plane Anfang, Mitte und Ende: Überblick, Details, Höhepunkt und einen ruhigen Schluss.",
+"Ein einheitlicher Look mit gleichen Farben und ähnlicher Perspektive hält eine Serie zusammen. Wähle lieber weniger, dafür stärkere Bilder aus."],
+q:[{f:"Wodurch hält eine Serie zusammen?",a:["Ein einheitlicher Look und ein klares Thema","Möglichst viele verschiedene Stile","Nur durch die Dateinamen"],r:0,e:"Ein roter Faden verbindet die Bilder."},
+{f:"Wie wählst du Serienbilder aus?",a:["Weniger, dafür stärkere Bilder","Alle, die scharf sind","Immer mindestens 100"],r:0,e:"Jedes Bild muss etwas Neues erzählen."}]},
+{t:"Bearbeitung: Kontrast und Kurven",kap:"Look und Bearbeitung",min:"4 Min.",aufgabe:"Bearbeite ein Foto nur mit Kontrast-Kurve sowie Weiss- und Schwarzpunkt und vergleiche mit dem Original.",txt:[
+"Die Tonwertkurve steuert Helligkeit und Kontrast. Eine sanfte S-Kurve macht Schatten dunkler und Lichter heller und erhöht so den Kontrast. Die Regler für Tiefen und Lichter hellen dunkle Bereiche auf oder holen Details aus hellen zurück.",
+"Arbeite mit dem Histogramm: Setze Weiss- und Schwarzpunkt so, dass die Kurve die Ränder gerade berührt, ohne sie stark abzuschneiden."],
+q:[{f:"Was bewirkt eine sanfte S-Kurve?",a:["Mehr Kontrast","Weniger Schärfe","Einen hellen Gesamteindruck ohne Kontrast"],r:0,e:"Schatten werden tiefer und Lichter heller."},
+{f:"Was ist beim Weiss- und Schwarzpunkt sinnvoll?",a:["Das Histogramm soll die Ränder gerade berühren","Das Histogramm soll komplett links liegen","Der Schwarzpunkt gehört auf 100 Prozent"],r:0,e:"So nutzt du den Tonwertumfang, ohne Details zu verlieren."}]},
+{t:"Wetter und Jahreszeiten",kap:"Genres",min:"4 Min.",aufgabe:"Fotografiere bei Regen oder Nebel und achte auf Stimmung und Spiegelungen.",txt:[
+"Schlechtes Wetter gibt oft die besten Bilder: Nebel schafft Stimmung, Regen erzeugt Spiegelungen und satte Farben, Gewitterlicht ist dramatisch. Schütze die Kamera vor Nässe.",
+"Jede Jahreszeit hat ihr Licht: tiefes Winterlicht, frisches Grün im Frühling, lange Abende im Sommer, warme Töne im Herbst. Besuche denselben Ort zu verschiedenen Jahreszeiten."],
+q:[{f:"Was gibt Nebel einem Foto?",a:["Stimmung und Tiefe durch gestaffelte Ebenen","Mehr Schärfe","Eine längere Brennweite"],r:0,e:"Der Dunst trennt Vorder- und Hintergrund."},
+{f:"Was beachtest du bei Regen?",a:["Die Kamera vor Nässe schützen","Das Stativ weglassen","Den ISO auf null stellen"],r:0,e:"Eine Regenhülle oder Plastiktüte schützt die Technik."}]},
+{t:"Panorama und HDR",kap:"Look und Bearbeitung",min:"4 Min.",aufgabe:"Fotografiere ein Panorama aus vier bis sechs Bildern mit fest eingestellter Belichtung.",txt:[
+"Ein Panorama setzt mehrere überlappende Fotos zusammen. Fotografiere im Hochformat, überlappe etwa 30 Prozent und stelle Belichtung und Weissabgleich manuell fest.",
+"HDR kombiniert mehrere Belichtungen (zu dunkel, normal, zu hell) zu einem Bild mit grossem Dynamikumfang. Es hilft bei Gegenlicht oder Innenräumen mit hellem Fenster, wirkt aber schnell unnatürlich, wenn man übertreibt."],
+q:[{f:"Wie stark sollten sich Panorama-Fotos überlappen?",a:["Etwa 30 Prozent","Gar nicht","Komplett"],r:0,e:"So findet die Software gemeinsame Punkte."},
+{f:"Wofür ist HDR gut?",a:["Für Szenen mit sehr hellen und dunklen Bereichen","Für schnelle Bewegung","Für einen höheren ISO"],r:0,e:"Mehrere Belichtungen decken den ganzen Kontrastumfang ab."}]}];
+const META={"Das Belichtungsdreieck": ["Du kannst Blende, Zeit und ISO so kombinieren, dass ein Bild gut belichtet ist und den gewünschten Effekt hat.", ["Nur auf die Helligkeit achten und die Nebeneffekte ignorieren", "Bei wenig Licht sofort den ISO-Wert hochdrehen, obwohl die Blende noch offener sein könnte"], "Blende, Zeit und ISO bestimmen gemeinsam die Helligkeit. Jede Einstellung hat einen eigenen Nebeneffekt: Schärfentiefe, Bewegungsschärfe oder Rauschen.", "f/1.8, f/5.6 und f/11 bei ISO 100, Stativ oder feste Auflage"], "Brennweite und Perspektive": ["Du erkennst, wie die Brennweite Bildausschnitt und Raumwirkung verändert.", ["Mit Weitwinkel zu nah an Gesichter gehen, das verzerrt", "Tele benutzen, nur um Abstand zu halten, ohne den Hintergrund zu beachten"], "Kleine Brennweiten zeigen viel Umgebung, grosse holen Motive heran und drängen Distanzen zusammen. Um 85 mm wirken Porträts besonders natürlich.", "Dasselbe Motiv mit 24, 50 und 85 mm (oder Zoom), gleicher Standort"], "Bildkomposition": ["Du setzt Drittel-Regel und führende Linien bewusst ein, um den Blick zu lenken.", ["Das Motiv immer exakt in die Mitte setzen", "Störende Elemente am Bildrand übersehen"], "Ein bewusster Bildaufbau lenkt den Blick. Schnittpunkte des Drittel-Rasters und Linien im Bild geben Spannung und Führung.", "Gitternetz in der Kamera einschalten, Blende f/5.6"], "Licht verstehen": ["Du beurteilst Lichtqualität und Lichtrichtung und wählst die passende Tageszeit.", ["Bei Mittagssonne ohne Schatten oder Gegenlichtlösung fotografieren", "Die Lichtrichtung nicht beachten, nur das Motiv"], "Weiches Licht schmeichelt, hartes Licht betont Kontraste. Die goldene Stunde und bedeckter Himmel liefern besonders angenehmes Licht.", "Belichtungskorrektur ausprobieren: -1, 0 und +1 EV"], "Fokus und Schärfe": ["Du wählst den passenden Fokusmodus und vermeidest Verwackeln.", ["AF-S bei bewegten Motiven verwenden", "Mit zu langer Zeit aus der Hand fotografieren"], "AF-S für Ruhendes, AF-C für Bewegtes. Faustregel gegen Verwackeln: Zeit mindestens 1/Brennweite.", "AF-C, Zeit 1/500 s oder kürzer, Serienbild"], "Farben und Weissabgleich": ["Du erkennst Farbtemperaturen und stellst den Weissabgleich passend ein.", ["Automatischen Weissabgleich bei Mischlicht nicht kontrollieren", "Warmes Abendlicht komplett wegkorrigieren"], "Lichtfarben liegen zwischen warm (Kerze) und kühl (Schatten). Der Weissabgleich gleicht sie aus, in RAW sogar nachträglich.", "Dieselbe Szene mit Auto, Tageslicht und Kunstlicht, RAW"], "Porträtfotografie": ["Du gestaltest Porträts mit passendem Licht, Fokus und Hintergrund.", ["Auf die Nase statt auf das Auge fokussieren", "Einen unruhigen Hintergrund übersehen"], "Scharfe Augen, weiches Licht und ein ruhiger Hintergrund tragen ein Porträt. Offene Blende und mittleres Tele helfen dabei.", "f/2.0 bis f/2.8, 85 mm oder 50 mm, Licht vom Fenster"], "Landschaftsfotografie": ["Du baust Landschaftsbilder mit Vordergrund, Tiefe und passender Schärfentiefe auf.", ["Den Horizont in die Mitte setzen oder schief lassen", "Ohne Vordergrund fotografieren, das Bild wirkt flach"], "Weitwinkel, Blende f/8 bis f/11 und ein spannender Vordergrund geben Tiefe. Ein Stativ erlaubt niedrigen ISO.", "f/8 bis f/11, ISO 100, Stativ, 16 bis 24 mm"], "Tiere und Bewegung": ["Du friert Bewegung ein oder gestaltest sie bewusst als Mitzieher.", ["Zu lange Verschlusszeit bei schnellen Tieren", "Kein Serienbild nutzen und den besten Moment verpassen"], "Schnelle Motive brauchen kurze Zeiten, AF-C und Serienbild. Ein Mitzieher entsteht mit etwa 1/30 s und Mitschwenken.", "1/1000 s, AF-C, Serienbild, ISO automatisch"], "Bildbearbeitung Grundlagen": ["Du bearbeitest ein RAW-Foto in einer sinnvollen Reihenfolge.", ["Zu stark nachschärfen und Farben übersättigen", "Erst Feinheiten, dann den Ausschnitt anpassen"], "RAW gibt den grössten Spielraum. Reihenfolge: Ausschnitt, Belichtung, Kontrast, Farben, Schärfe.", "RAW aufnehmen, ISO 100 bis 400"], "Nachtfotografie": ["Du fotografierst bei wenig Licht scharf und mit kontrolliertem Rauschen.", ["Ohne Stativ lange belichten", "Mit Selbstauslöser und Stabilisator gleichzeitig am Stativ Unschärfe riskieren"], "Stativ, niedriger ISO und Selbstauslöser machen lange Zeiten möglich. Lichtspuren entstehen mit 5 bis 15 Sekunden.", "Stativ, ISO 100 bis 400, f/8, 5 bis 15 s, Selbstauslöser"], "Makrofotografie": ["Du fotografierst kleine Motive mit sehr geringer Schärfentiefe scharf.", ["Zu offene Blende, nur ein Streifen ist scharf", "Aus der Hand fotografieren und verwackeln"], "Bei Makro ist die Schärfentiefe winzig. Stativ, mittlere Blende und genaues Fokussieren sind entscheidend.", "f/8 bis f/11, Stativ, manueller Fokus"], "Strassenfotografie": ["Du fotografierst Alltagsszenen schnell, unauffällig und respektvoll.", ["Zu spät fokussieren und den Moment verpassen", "Menschen ohne Rücksicht auf Privatsphäre fotografieren"], "Zonenfokus und vorbereitete Einstellungen machen dich schnell. Respekt vor Menschen und Gesetzen gehört dazu.", "f/8, Zeit 1/250 s, ISO automatisch, Zonenfokus"], "Blitz und Kunstlicht": ["Du setzt Blitz oder Dauerlicht ein, um Licht weicher und natürlicher zu machen.", ["Direkt von vorn blitzen, das Licht wird hart und flach", "Die Blitzsynchronzeit überschreiten"], "Indirektes Blitzlicht wirkt weicher. Ein Aufhellblitz öffnet Schatten bei Gegenlicht. Synchronzeit beachten (oft 1/200 s).", "Zeit 1/200 s, Blitz indirekt gegen Wand oder Decke"], "Reisefotografie": ["Du erzählst einen Ort mit Überblick, Details und Menschen.", ["Nur Sehenswürdigkeiten ohne Alltag und Details fotografieren", "Fotos nicht sichern"], "Eine Reise wird zur Geschichte, wenn du Überblick, Details und Menschen mischst, zur besten Lichtzeit fotografierst und täglich sicherst.", "Ein Allround-Zoom, f/5.6 bis f/8"], "Schwarzweiss": ["Du erkennst Motive, die in Schwarzweiss funktionieren.", ["Flaue Motive ohne Kontrast umwandeln", "Farbbilder statt RAW fotografieren und Spielraum verlieren"], "Kontrast, Formen und Texturen tragen ein Schwarzweissbild. Aus RAW lassen sich einzelne Farbkanäle gezielt steuern.", "RAW, Motive mit starkem Licht und Schatten"], "Perspektive und Tiefe": ["Du veränderst die Wirkung durch Standpunkt und gestaffelte Bildebenen.", ["Immer aus Augenhöhe fotografieren", "Keinen Vordergrund einplanen"], "Standpunkt und Ebenen formen die Wirkung. Froschperspektive macht gross, Vogelperspektive klein. Staffelung erzeugt Tiefe.", "Dasselbe Motiv aus drei Höhen, f/5.6"], "Sensor und Objektive": ["Du verstehst, wie Sensorgrösse und Objektivtyp Licht, Bildwinkel und Schärfe beeinflussen.", ["Annehmen, dass mehr Megapixel immer bessere Bilder bedeuten", "Lichtstärke und Preis gleichsetzen"], "Grössere Sensoren sammeln mehr Licht. Festbrennweiten sind lichtstark, Zooms flexibel. Der Crop-Faktor verändert den Bildwinkel.", "Nur eine feste Brennweite, eine Woche lang"], "Farbharmonien": ["Du nutzt Farbkontraste und Akzentfarben bewusst.", ["Zu viele Farben ohne Ordnung im Bild", "Einen Farbstich nicht bemerken"], "Komplementärfarben erzeugen Spannung, ähnliche Farben Ruhe. Eine Akzentfarbe zieht den Blick sofort an.", "Palette im Frame Lab prüfen"], "Smartphone-Fotografie": ["Du holst das Beste aus der Smartphone-Kamera heraus.", ["Mit verschmierter Linse fotografieren", "Digital zoomen statt das Tele zu nutzen"], "Linse reinigen, Gitternetz nutzen, Fokus durch Tippen setzen und gutes Licht suchen. Tele statt digitalem Zoom.", "Gitternetz an, Tippen auf das Gesicht, Fensterlicht"], "Bildserien und Storytelling": ["Du planst eine Serie mit Anfang, Mitte und Ende.", ["Viele ähnliche Bilder ohne klares Thema", "Die Serie nicht auswählen und zu lang machen"], "Eine Serie erzählt mit Überblick, Details, Höhepunkt und Schluss. Ein einheitlicher Look verbindet die Bilder.", "Gleiche Brennweite und ähnliche Bearbeitung"], "Bearbeitung: Kontrast und Kurven": ["Du steuerst Kontrast mit Tonwertkurve, Weiss- und Schwarzpunkt.", ["Die Kurve zu steil ziehen, Details gehen verloren", "Weiss- und Schwarzpunkt blind setzen"], "Eine sanfte S-Kurve erhöht den Kontrast. Weiss- und Schwarzpunkt setzt du so, dass das Histogramm die Ränder gerade berührt.", "RAW-Datei, Histogramm im Blick"], "Wetter und Jahreszeiten": ["Du nutzt Wetter und Jahreszeit als Gestaltungsmittel.", ["Bei Regen die Kamera ungeschützt lassen", "Schlechtes Wetter meiden statt nutzen"], "Nebel, Regen und tiefes Winterlicht liefern Stimmung. Besuche denselben Ort zu verschiedenen Jahreszeiten.", "Regenhülle, Mikrofasertuch, f/5.6"], "Panorama und HDR": ["Du erstellst saubere Panoramen und setzt HDR dezent ein.", ["Belichtung und Weissabgleich zwischen den Bildern wechseln lassen", "HDR übertreiben, das Bild wirkt unnatürlich"], "Panoramabilder brauchen etwa 30 Prozent Überlappung und feste Einstellungen. HDR hilft bei hohem Kontrast, wenn es dezent bleibt.", "Manueller Modus, feste Belichtung, Hochformat, 4 bis 6 Bilder"]};
+LEKT.forEach(l=>{const m=META[l.t];if(m){l.ziel=m[0];l.fehler=m[1];l.fass=m[2];l.einst=m[3]}});
 </script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const laden=(k,d)=>{try{return JSON.parse(localStorage.getItem("pixelverse-"+k))||d}catch(e){return d}};
 const sichere=(k,v)=>{try{localStorage.setItem("pixelverse-"+k,JSON.stringify(v))}catch(e){}};
-let fort=laden("fortschritt",{}),aufg=laden("aufgaben",{}),stats=laden("stats",{ja:0,nein:0}),anzFotos=0;
+let fort=laden("fortschritt",{}),aufg=laden("aufgaben",{}),stats=laden("stats",{ja:0,nein:0}),anzFotos=0,notizen=laden("notizen",{});
 
 
 function gehe(t){
   document.querySelectorAll("#menue button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
-  ["start","academy","lab","challenges","portfolio","glossar","profil"].forEach(s=>$(s).hidden=s!==t);
-  if(t==="start")start();if(t==="profil")profil();if(t==="academy")liste();if(t==="challenges")challenges();
+  ["start","academy","lab","challenges","portfolio","glossar","profil","fotos","gear","settings"].forEach(s=>$(s).hidden=s!==t);
+  if(t==="start")start();if(t==="profil")profil();if(t==="academy")liste();if(t==="challenges")challenges();if(t==="gear")gearZeigen();if(t==="settings")einstellungen();if(t==="portfolio"&&window.galerieZeigen)galerieZeigen();
   scrollTo(0,0);
 }
 $("menue").onclick=e=>{const b=e.target.closest("button");if(b)gehe(b.dataset.t)};
-$("kacheln").onclick=e=>{const b=e.target.closest(".kachel");if(b)gehe(b.dataset.t)};
 
 function start(){
-  const n=LEKT.length,f=Object.keys(fort).length,next=LEKT.findIndex((_,i)=>!fort[i]);
-  $("weiter").textContent=next<0?"Alle Lektionen geschafft ✓":(f?"Weiterlernen: ":"Kurs starten: ")+LEKT[next].t;
-  $("weiter").onclick=()=>{gehe("academy");oeffne(next<0?0:next)};
-  $("fb").style.width=100*f/n+"%";$("ft").textContent=`${f} von ${n} Lektionen abgeschlossen · ${serie()} Tage in Folge aktiv`;const tp=TIPPS[Math.floor(Date.now()/864e5)%TIPPS.length];$("tipp").innerHTML=`<span class="mono">TIPP DES TAGES</span><p>${tp}</p>`;
-  $("kacheln").innerHTML=[["academy","Academy",`${n} Lektionen mit Quiz, Übungen und Fotoaufgaben`,"Lernen"],["lab","Frame Lab","EXIF, Histogramm, Vergleich und Rechner","Analysieren"],["portfolio","Portfolio",`${anzFotos} Fotos in Alben, mit Diashow`,"Zeigen"],["challenges","Challenges","30 Fotoaufgaben, vom Linien-Motiv bis zum Lieblingsfoto","Üben"],["glossar","Glossar",`${GLOS.length} Begriffe von Blende bis Bokeh`,"Nachschlagen"]]
-    .map(([t,h,x,k])=>`<button class="kachel" data-t="${t}"><span class="ikon">${IKON[t]}</span><span class="mono">${k}</span><h3>${h}</h3><p>${x}</p><span class="pfeil">→</span></button>`).join("");
+  const n=LEKT.length,f=Object.keys(fort).length,next=LEKT.findIndex((_,i)=>!fort[i]),nc=CH.findIndex((_,i)=>!chall[i]),D=einst.dash,fl=fotoListe,fav=fl.filter(x=>x.fav).length,g=gearAus();
+  $("gruss").textContent="Hallo, "+(einst.name||"Fotograf");
+  $("datum").textContent=new Date().toLocaleDateString("de-CH",{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
+  $("schnell").innerHTML='<button class="cta" id="sq1">Foto hochladen</button><button class="knopf2" data-t="lab">Foto analysieren</button><button class="knopf2" id="sq2">Kurs fortsetzen</button><button class="knopf2" data-t="portfolio">Galerien</button>';
+  const tp=TIPPS[Math.floor(Date.now()/864e5)%TIPPS.length],k=[];
+  if(D.lernen)k.push(`<div class="karte"><span class="mono">LERNEN</span><h3>${f} von ${n} Lektionen</h3><div class="bar"><i style="width:${100*f/n}%"></i></div><p class="erkl">${serie()} ${serie()===1?"Tag":"Tage"} in Folge aktiv</p><ul class="liste"><li>${next<0?"Alle Lektionen geschafft":"Weiter: "+LEKT[next].t}</li><li>${nc<0?"Alle Challenges geschafft":"Challenge: Tag "+(nc+1)+", "+CH[nc]}</li></ul></div>`);
+  if(D.fotos)k.push(`<div class="karte"><span class="mono">FOTOS</span><h3>${pl(fl.length,"Foto","Fotos")}</h3><p class="erkl">${pl(fav,"Favorit","Favoriten")} · ${pl(galerien.length,"Galerie","Galerien")}</p><div class="strip">${fl.slice(0,6).map(x=>`<img src="${fUrl(x,"thumb")}" alt="">`).join("")||"<small>Noch keine Fotos hochgeladen.</small>"}</div></div>`);
+  if(D.gear)k.push(`<div class="karte"><span class="mono">AUSRÜSTUNG</span><h3>${pl(gear.kameras.length,"Kamera","Kameras")}, ${pl(gear.objektive.length,"Objektiv","Objektive")}</h3><p class="erkl">${g.top.length?"Häufigste Brennweiten: "+g.top.join(", "):"Lade Fotos hoch, dann wertet Pixelverse deine Brennweiten aus."}</p></div>`);
+  if(D.tipp)k.push(`<div class="karte"><span class="mono">TIPP DES TAGES</span><p>${tp}</p></div>`);
+  $("dash").innerHTML='<div class="dgrid">'+k.join("")+"</div>";
 }
 
 function profil(){
   const f=Object.keys(fort).length,a=Object.keys(aufg).length,tot=stats.ja+stats.nein;
   const zok=f===LEKT.length&&(stats.best||0)>=7;const z=(v,l)=>`<div class="zahl"><b>${v}</b><small>${l}</small></div>`;
-  $("profil").innerHTML=`<h2>Dein Profil</h2><div class="zahlen">${z(f+"/"+LEKT.length,"Lektionen")}${z(a+"/"+LEKT.length,"Fotoaufgaben")}${z(tot?Math.round(100*stats.ja/tot)+" %":"–","Quiz richtig")}${z(anzFotos,"Portfolio-Fotos")}${z(Object.keys(chall).length+"/30","Challenges")}${z(serie(),"Tage in Folge")}${z(stats.best?stats.best+"/10":"–","Bester Abschlusstest")}</div><h2>Lektionen</h2>`+
-  LEKT.map((l,i)=>`<div class="zeile"><span>${i+1}. ${l.t}</span><span class="mono">${fort[i]?"Quiz ✓":"Quiz –"} · ${aufg[i]?"Aufgabe ✓":"Aufgabe –"}</span></div>`).join("")+heatBadges()+`<h2>Zertifikat und Daten</h2><div class="karte">${zok?'<button class="cta" id="zert">Zertifikat ansehen</button>':'<p class="erkl">Das Zertifikat bekommst du, wenn alle Lektionen abgeschlossen sind und der Abschlusstest mindestens 7 von 10 ergibt.</p>'}<hr><p class="erkl">Dein Fortschritt liegt nur in diesem Browser. Sichere ihn als Datei, um ihn auf einem anderen Gerät zu laden. Fotos aus dem Portfolio sind nicht enthalten.</p><button class="knopf" id="sich">Fortschritt sichern</button> <label class="knopf lad">Fortschritt laden<input type="file" id="lad" accept=".json" hidden></label></div>`;
+  $("profil").innerHTML=`<h2>Mein Fortschritt</h2><div class="zahlen">${z(f+"/"+LEKT.length,"Lektionen")}${z(a+"/"+LEKT.length,"Fotoaufgaben")}${z(tot?Math.round(100*stats.ja/tot)+" %":"–","Quiz richtig")}${z(anzFotos,"Portfolio-Fotos")}${z(Object.keys(chall).length+"/30","Challenges")}${z(serie(),"Tage in Folge")}${z(stats.best?stats.best+"/10":"–","Bester Abschlusstest")}</div><h2>Lektionen</h2>`+
+  LEKT.map((l,i)=>`<div class="zeile"><span>${nr(i)}. ${l.t}</span><span class="mono">${fort[i]?"Quiz ✓":"Quiz –"} · ${aufg[i]?"Aufgabe ✓":"Aufgabe –"}</span></div>`).join("")+wiederholung()+fotoStat()+heatBadges()+`<h2>Zertifikat und Daten</h2><div class="karte">${zok?'<button class="cta" id="zert">Zertifikat ansehen</button>':'<p class="erkl">Das Zertifikat bekommst du, wenn alle Lektionen abgeschlossen sind und der Abschlusstest mindestens 7 von 10 ergibt.</p>'}<hr><p class="erkl">Dein Fortschritt liegt nur in diesem Browser. Sichere ihn als Datei, um ihn auf einem anderen Gerät zu laden. Fotos aus dem Portfolio sind nicht enthalten.</p><button class="knopf" id="sich">Fortschritt sichern</button> <label class="knopf lad">Fortschritt laden<input type="file" id="lad" accept=".json" hidden></label></div>`;
 }
 
 const KAPS=["Grundlagen","Genres","Look und Bearbeitung"];
+const nr=i=>KAPS.flatMap(k=>LEKT.map((l,j)=>j).filter(j=>LEKT[j].kap===k)).indexOf(i)+1;
 function liste(){
-  $("academy").innerHTML=`<h2>Academy</h2><p class="sub">${Object.keys(fort).length} von ${LEKT.length} Lektionen abgeschlossen</p>`+KAPS.map(k=>{
+  $("academy").innerHTML=`<h2>Academy</h2><p class="sub">${Object.keys(fort).length} von ${LEKT.length} Lektionen abgeschlossen</p>`+kursKarte()+KAPS.map(k=>{
     const ids=LEKT.map((l,i)=>i).filter(i=>LEKT[i].kap===k),d=ids.filter(i=>fort[i]).length;
-    return `<div class="kap"><h3>${k}</h3><span class="mono">${d}/${ids.length}</span></div>`+ids.map(i=>{const l=LEKT[i];
-      return `<button class="lekt" data-i="${i}"><span class="nr">${String(i+1).padStart(2,"0")}</span><span class="lt"><h4>${l.t}</h4><small>${l.min} · ${l.q.length} Fragen · Fotoaufgabe</small></span><span class="haken">${fort[i]?"✓":"›"}</span></button>`}).join("")}).join("")+
+    return `<div class="kap"><h3>${k}</h3><span><button class="kt ktest" data-k="${k}">Kapiteltest</button> <span class="mono">${d}/${ids.length}</span></span></div>`+ids.map(i=>{const l=LEKT[i];
+      return `<button class="lekt" data-i="${i}"><span class="nr">${String(nr(i)).padStart(2,"0")}</span><span class="lt"><h4>${l.t}</h4><small>${l.min} · ${l.q.length} Fragen · Fotoaufgabe</small></span><span class="haken">${fort[i]?"✓":"›"}</span></button>`}).join("")}).join("")+
     `<button class="cta" id="pruef" style="margin-top:22px">Abschlusstest starten (10 Fragen)</button>`;
 }
-$("academy").onclick=e=>{const b=e.target.closest(".lekt");if(b)oeffne(+b.dataset.i);if(e.target.closest("#pruef"))pruefung();const nb=e.target.closest(".lnbtn");if(nb)oeffne(+nb.dataset.i);if(e.target.closest(".zurueck"))liste()};
+$("academy").onclick=e=>{const b=e.target.closest(".lekt");if(b)oeffne(+b.dataset.i);if(e.target.closest("#pruef"))pruefung();const kt=e.target.closest(".ktest");if(kt)pruefung(kt.dataset.k);const nb=e.target.closest(".lnbtn");if(nb)oeffne(+nb.dataset.i);if(e.target.closest(".zurueck"))liste()};
 
 function oeffne(i){
   const l=LEKT[i],ok=new Set();
-  $("academy").innerHTML=`<button class="zurueck">‹ Alle Lektionen</button><p class="mono" style="margin:18px 0 0">${l.kap.toUpperCase()} · LEKTION ${i+1}</p><h2 style="margin-top:6px">${l.t}</h2>`+l.txt.map(t=>`<p>${t}</p>`).join("")+(l.sim?simHTML():"")+(DEMOS[l.demo]?DEMOS[l.demo].html():"")+
-  `<h2>Quiz</h2><div id="quiz"></div><p class="urteil" id="fertig"></p><h2>Fotoaufgabe</h2><label class="aufgabe"><input type="checkbox" id="aufg" ${aufg[i]?"checked":""}><span>${l.aufgabe}</span></label><div class="lnav">${i>0?`<button class="lnbtn" data-i="${i-1}">‹ ${LEKT[i-1].t}</button>`:"<span></span>"}${i<LEKT.length-1?`<button class="lnbtn" data-i="${i+1}">${LEKT[i+1].t} ›</button>`:"<span></span>"}</div>`;
-  $("aufg").onchange=e=>{if(e.target.checked)aufg[i]=true;else delete aufg[i];sichere("aufgaben",aufg)};
-  if(l.sim)simStart();if(DEMOS[l.demo])DEMOS[l.demo].start();
+  $("academy").innerHTML=`<button class="zurueck">‹ Alle Lektionen</button><div class="lgrid"><div class="lmain"><p class="mono" style="margin:18px 0 0">${l.kap.toUpperCase()} · LEKTION ${nr(i)}</p><h2 style="margin-top:6px">${l.t}</h2>`+(l.ziel?`<div class="ziel"><span class="mono">LERNZIEL</span><p>${l.ziel}</p></div>`:"")+l.txt.map(t=>`<p>${t}</p>`).join("")+(l.sim?simHTML():"")+(DEMOS[l.demo]?DEMOS[l.demo].html():"")+
+  (l.fehler?`<h2>Typische Fehler</h2><ul class="liste">${l.fehler.map(x=>`<li>${x}</li>`).join("")}</ul>`:"")+(l.fass?`<h2>Zusammenfassung</h2><p>${l.fass}</p>`:"")+`<h2>Wissensüberprüfung</h2><div id="quiz"></div><p class="urteil" id="fertig"></p><h2>Fotoaufgabe</h2><label class="aufgabe"><input type="checkbox" id="aufg" ${aufg[i]?"checked":""}><span>${l.aufgabe}</span></label><p class="erkl">Niveau: ${SCHW[l.kap]}. Du kannst die Aufgabe jederzeit wiederholen.</p>${l.einst?`<p class="erkl"><b>Empfohlene Einstellungen:</b> ${l.einst}</p>`:""}<div class="aufgfoto" id="afoto"></div><div class="aktionen"><button class="knopf" id="abtn"></button><label class="knopf2">Neues Foto hochladen<input type="file" id="afup" accept="image/*" hidden></label><button class="kt" id="areset">Aufgabe zurücksetzen</button></div><h2>Meine Notizen</h2><textarea id="notiz" rows="4" placeholder="Was war neu? Was probierst du aus?"></textarea><div class="lnav">${i>0?`<button class="lnbtn" data-i="${i-1}">‹ ${LEKT[i-1].t}</button>`:"<span></span>"}${i<LEKT.length-1?`<button class="lnbtn" data-i="${i+1}">${LEKT[i+1].t} ›</button>`:"<span></span>"}</div></div><aside class="lside"><div class="karte"><span class="mono">IN DIESER LEKTION</span><ol class="stufen"><li class="ok">Lesen</li>${l.sim||l.demo?'<li class="ok">Ausprobieren</li>':""}<li id="stq" class="${fort[i]?"ok":""}">Quiz</li><li id="sta" class="${aufg[i]?"ok":""}">Fotoaufgabe</li></ol><small>Dauer: ${l.min} · Niveau: ${SCHW[l.kap]}</small></div></aside></div>`;
+  $("aufg").onchange=e=>{$("sta").classList.toggle("ok",e.target.checked);if(e.target.checked)aufg[i]=true;else delete aufg[i];sichere("aufgaben",aufg)};
+  aufgFoto(i);$("notiz").value=notizen[i]||"";$("notiz").oninput=e=>{notizen[i]=e.target.value;sichere("notizen",notizen)};if(l.sim)simStart();if(DEMOS[l.demo])DEMOS[l.demo].start();
   $("quiz").innerHTML=l.q.map((q,n)=>`<div class="frage">${q.f}</div>`+q.a.map((a,k)=>`<button class="antw" data-n="${n}" data-k="${k}">${a}</button>`).join("")+`<p class="erkl" id="e${n}"></p>`).join("");
   $("quiz").onclick=e=>{
     const b=e.target.closest(".antw");if(!b||ok.has(+b.dataset.n)||b.classList.contains("falsch"))return;
     const n=+b.dataset.n,q=l.q[n];
     if(+b.dataset.k===q.r){b.classList.add("richtig");ok.add(n);stats.ja++;$("e"+n).textContent=q.e;
-      if(ok.size===l.q.length){fort[i]=true;sichere("fortschritt",fort);$("fertig").textContent="Quiz geschafft ✓";$("fertig").className="urteil gut"}}
-    else{b.classList.add("falsch");stats.nein++;$("e"+n).textContent="Nicht ganz, versuch es nochmal."}
+      if(ok.size===l.q.length){fort[i]=true;sichere("fortschritt",fort);$("stq").classList.add("ok");$("fertig").textContent="Quiz geschafft ✓";$("fertig").className="urteil gut"}}
+    else{b.classList.add("falsch");stats.nein++;stats.fehl=stats.fehl||{};stats.fehl[i]=(stats.fehl[i]||0)+1;$("e"+n).textContent="Nicht ganz, versuch es nochmal."}
     sichere("stats",stats);
   };
   scrollTo(0,0);
@@ -394,20 +486,19 @@ const DEMOS={
 fov:{html:()=>`<h2>Brennweiten-Vergleich</h2><div class="karte">${szeneSVG("sf")}<div class="regler"><label for="rf2">Brennweite</label><input id="rf2" type="range" min="14" max="200" value="14"><b id="vf2"></b></div><p class="erkl" id="fh"></p></div>`,
  start(){const r=()=>{const f=+$("rf2").value,w=320*14/f,h=180*14/f;$("sf").setAttribute("viewBox",`${160-w/2} ${90-h/2} ${w} ${h}`);$("vf2").textContent=f+" mm";
   $("fh").textContent=f<=24?"Weitwinkel: viel Umgebung, Linien wirken dynamisch.":f<=70?"Normalbereich: ähnlich wie das menschliche Sehen.":"Tele: enger Ausschnitt, Distanzen wirken gedrängt."};$("rf2").oninput=r;r()}},
+blende:{html:()=>`<h2>Blendenzahlen verstehen</h2><div class="karte"><svg viewBox="-60 -60 120 120" id="bs" role="img" aria-label="Blendenöffnung"><circle r="55" style="fill:var(--bg);stroke:var(--rand)"/><polygon id="bp" style="fill:var(--akz);fill-opacity:.35;stroke:var(--akz)"/></svg><div class="regler"><label for="rbb">Blende</label><input id="rbb" type="range" min="0" max="6" value="0"><b id="vbb"></b></div><p class="erkl" id="bh"></p></div>`,
+ start(){const r=()=>{const N=BL[+$("rbb").value],rad=50*1.8/N,l=(16/N)**2;
+  $("bp").setAttribute("points",[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3;return (rad*Math.cos(a)).toFixed(1)+","+(rad*Math.sin(a)).toFixed(1)}).join(" "));
+  $("vbb").textContent="f/"+N;$("bh").textContent=`Die Öffnung lässt ${l<=1.01?"genau so viel":l.toFixed(0)+"-mal so viel"} Licht herein wie f/16. Grosse Öffnung heisst mehr Licht, aber weniger Schärfentiefe.`};$("rbb").oninput=r;r()}},
+hist:{html:()=>`<h2>Histogramm verstehen</h2><div class="karte"><svg viewBox="0 0 256 110" id="hs" role="img" aria-label="Beispiel-Histogramm"><path id="hp" style="fill:var(--akz);fill-opacity:.3;stroke:var(--akz)"/></svg><div class="regler"><label for="rh">Belichtung</label><input id="rh" type="range" min="-30" max="30" value="0"><b id="vh"></b></div><p class="erkl" id="hh"></p></div>`,
+ start(){const r=()=>{const st=+$("rh").value/10,sh=st*40;let d="M0 108";for(let x=0;x<=256;x+=4){let y=0;for(const [m,a] of [[85,1],[170,.8]]){const u=(x-(m+sh))/32;y+=a*Math.exp(-u*u/2)}d+=`L${x} ${108-Math.min(1,y)*95}`}
+  $("hp").setAttribute("d",d+"L256 108Z");$("vh").textContent=(st>0?"+":"")+st.toFixed(1);
+  $("hh").textContent=st<-1?"Unterbelichtet: Der Berg sitzt links, Schatten laufen zu und Details gehen verloren.":st>1?"Überbelichtet: Der Berg sitzt rechts, Lichter fressen aus und Zeichnung geht verloren.":"Ausgewogen: Die Werte verteilen sich über die Breite, ohne an den Rändern anzustossen."};$("rh").oninput=r;r()}},
 grid:{html:()=>`<h2>Drittel-Raster</h2><div class="karte">${szeneSVG("sg")}<label class="chk"><input type="checkbox" id="gc"> Raster und Schnittpunkte zeigen</label><p class="erkl">Person und Haus liegen nahe an Schnittpunkten. Das gibt dem Bild Spannung.</p></div>`,
  start(){$("gc").onchange=e=>$("sgg").setAttribute("display",e.target.checked?"inline":"none")}},
 wb:{html:()=>`<h2>Farbtemperatur</h2><div class="karte">${szeneSVG("sw")}<div class="regler"><label for="rk">Lichtfarbe</label><input id="rk" type="range" min="2000" max="9000" step="100" value="5500"><b id="vk"></b></div><p class="erkl" id="kh"></p></div>`,
  start(){const r=()=>{const k=+$("rk").value,t=(k-5500)/3500,w=$("sww");w.setAttribute("fill",t<0?"#ffa03c":"#3c78ff");w.setAttribute("fill-opacity",Math.abs(t)*.5);$("vk").textContent=k+" K";
   $("kh").textContent=k<4000?"Warmes Licht (Kerze, Glühlampe): Das Bild wirkt orange.":k<6500?"Neutrales Tageslicht: Farben wirken natürlich.":"Kühles Licht (Schatten, Bewölkung): Das Bild wirkt bläulich."};$("rk").oninput=r;r()}}};
-function pruefung(){
-  const pool=LEKT.flatMap(l=>l.q).sort(()=>Math.random()-.5).slice(0,10);let ja=0,n=0;
-  $("academy").innerHTML=`<button class="zurueck">‹ Alle Lektionen</button><h2>Abschlusstest</h2><p class="sub">${pool.length} Fragen, jede Antwort zählt einmal.</p><div id="quiz"></div><p class="urteil" id="fertig"></p>`;
-  $("quiz").innerHTML=pool.map((q,i)=>`<div class="frage">${i+1}. ${q.f}</div>`+q.a.map((a,k)=>`<button class="antw" data-n="${i}" data-k="${k}">${a}</button>`).join("")+`<p class="erkl" id="e${i}"></p>`).join("");
-  $("quiz").onclick=e=>{const b=e.target.closest(".antw");if(!b)return;const i=+b.dataset.n,q=pool[i],bl=[...document.querySelectorAll(`[data-n="${i}"]`)];if(bl[0].disabled)return;
-    bl.forEach(x=>x.disabled=true);bl[q.r].classList.add("richtig");if(+b.dataset.k===q.r)ja++;else b.classList.add("falsch");$("e"+i).textContent=q.e;
-    if(++n===pool.length){stats.best=Math.max(stats.best||0,ja);sichere("stats",stats);$("fertig").textContent=`Ergebnis: ${ja} von ${pool.length} richtig (Bestwert ${stats.best})`;$("fertig").className="urteil "+(ja>=pool.length*.7?"gut":"schlecht")}};
-  scrollTo(0,0);
-}
 const GLOS=[["Autofokus", "Die Kamera stellt automatisch scharf. AF-S für ruhige, AF-C für bewegte Motive."], ["Belichtung", "Die Lichtmenge, die auf den Sensor fällt. Sie hängt von Blende, Zeit und ISO ab."], ["Belichtungskorrektur", "Du machst das Bild bewusst heller oder dunkler als die Kameraautomatik."], ["Blende", "Öffnung im Objektiv. Kleine Zahl (f/1.8) heisst grosse Öffnung, mehr Licht und weniger Schärfentiefe."], ["Blendenstufe", "Eine Verdoppelung oder Halbierung der Lichtmenge. Auch Stop oder EV genannt."], ["Bokeh", "Die Qualität der Unschärfe im Hintergrund."], ["Brennweite", "Abstand in Millimetern, der den Bildwinkel bestimmt. Klein ist weit, gross ist Tele."], ["Crop-Faktor", "Verhältnis der Sensorgrösse zum Vollformat. Er verengt den Bildwinkel."], ["Dynamikumfang", "Der Bereich von dunkel bis hell, den ein Sensor gleichzeitig erfassen kann."], ["Gegenlicht", "Die Lichtquelle steht hinter dem Motiv. Das ergibt Silhouetten oder Lichtkränze."], ["Goldene Stunde", "Die Zeit nach Sonnenaufgang und vor Sonnenuntergang mit weichem, warmem Licht."], ["Histogramm", "Diagramm der Helligkeitsverteilung. Links Schatten, rechts Lichter."], ["Hyperfokaldistanz", "Fokusabstand, bei dem alles von der halben Distanz bis unendlich scharf ist."], ["ISO", "Verstärkung des Sensorsignals. Hohe Werte machen heller, aber körniger."], ["JPEG", "Komprimiertes Bildformat, direkt verwendbar, mit weniger Bearbeitungsspielraum."], ["Mitzieher", "Das Motiv wird mit längerer Zeit begleitet. Es bleibt scharf, der Hintergrund verwischt."], ["RAW", "Rohdatenformat des Sensors mit maximalem Spielraum in der Bearbeitung."], ["Rauschen", "Körnige Störungen im Bild, besonders bei hohem ISO und in Schatten."], ["Schärfentiefe", "Der Bereich vor und hinter dem Fokuspunkt, der noch scharf wirkt."], ["Verschlusszeit", "Dauer, die der Sensor belichtet wird. Kurz friert Bewegung ein, lang verwischt sie."], ["Vignettierung", "Abdunkelung der Bildecken."], ["Weissabgleich", "Anpassung an die Lichtfarbe, damit Weiss neutral erscheint."]].sort((a,b)=>a[0].localeCompare(b[0]));
 function glossar(){const q=$("gsuche").value.toLowerCase(),l=GLOS.filter(([b,t])=>(b+t).toLowerCase().includes(q));
   $("gliste").innerHTML=l.map(([b,t])=>`<div class="zeile gl"><b>${b}</b><span>${t}</span></div>`).join("")||'<p class="sub">Nichts gefunden.</p>'}
@@ -425,8 +516,8 @@ $("cgrid").onclick=e=>{const b=e.target.closest(".ctag");if(!b)return;const i=+b
 const SP=[["Porträt", "A", "f/1.8–2.8", "1/200", "100–400", "Fokus aufs Auge, weiches Licht"], ["Landschaft", "A", "f/8–11", "1/125", "100", "Horizont auf ein Drittel, Stativ"], ["Sport und Tiere", "S", "offen", "1/1000 oder kürzer", "400–3200", "AF-C und Serienbild"], ["Strasse", "A", "f/5.6–8", "1/250", "200–800", "Voreinstellen und schnell sein"], ["Nacht mit Stativ", "M", "f/2.8–4", "2–15 s", "100–800", "Selbstauslöser gegen Wackeln"], ["Sterne", "M", "offenste", "500er-Regel", "1600–6400", "Manuell auf einen Stern fokussieren"], ["Makro", "A", "f/8–11", "1/200", "100–400", "Stativ, sehr genau fokussieren"], ["Drinnen am Fenster", "A", "f/2–2.8", "1/100", "400–1600", "Nah ans Fenster, Motiv seitlich beleuchten"]];
 $("spick").innerHTML="<thead><tr>"+["Situation","Modus","Blende","Zeit","ISO","Tipp"].map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>"+SP.map(r=>"<tr>"+r.map(x=>`<td>${x}</td>`).join("")+"</tr>").join("")+"</tbody>";
 const sucheItems=()=>[...LEKT.map((l,i)=>({t:l.t,k:"Lektion",a:()=>{gehe("academy");oeffne(i)}})),...GLOS.map(([b])=>({t:b,k:"Glossar",a:()=>{gehe("glossar");$("gsuche").value=b;glossar()}})),
-  ...["Schärfentiefe-Rechner","Histogramm und EXIF","Licht-Planer","Druckgrösse-Rechner","Foto-Vergleich","Gleichwertige Belichtung","Selbstkritik-Check","Zuschneiden und Export","Farbpalette","Schwarzweiss-Ansicht"].map(t=>({t,k:"Werkzeug",a:()=>gehe("lab")})),
-  {t:"Portfolio",k:"Bereich",a:()=>gehe("portfolio")},{t:"30-Tage-Challenge",k:"Bereich",a:()=>gehe("challenges")},{t:"Einstellungen nach Situation",k:"Spickzettel",a:()=>gehe("glossar")}];
+  ...["Schärfentiefe-Rechner","Histogramm und EXIF","Licht-Planer","Druckgrösse-Rechner","Foto-Vergleich","Gleichwertige Belichtung","Belichtungs-Training","Kamera-Berater","Selbstkritik-Check","Zuschneiden und Export","Farbpalette","Schwarzweiss-Ansicht"].map(t=>({t,k:"Werkzeug",a:()=>gehe("lab")})),
+  {t:"Portfolio",k:"Bereich",a:()=>gehe("portfolio")},{t:"Meine Fotos",k:"Bereich",a:()=>gehe("fotos")},{t:"Meine Ausrüstung",k:"Bereich",a:()=>gehe("gear")},{t:"Einstellungen",k:"Bereich",a:()=>gehe("settings")},{t:"Packlisten",k:"Wissen",a:()=>gehe("glossar")},{t:"Foto-Spots",k:"Bereich",a:()=>gehe("challenges")},{t:"30-Tage-Challenge",k:"Bereich",a:()=>gehe("challenges")},{t:"Einstellungen nach Situation",k:"Spickzettel",a:()=>gehe("glossar")}];
 function sucheZeigen(){const q=$("sq").value.toLowerCase(),l=sucheItems().filter(x=>x.t.toLowerCase().includes(q)).slice(0,8);
   $("sres").innerHTML=l.map((x,i)=>`<button data-i="${i}"><span>${x.t}</span><small>${x.k}</small></button>`).join("")||'<p class="sub" style="padding:12px">Nichts gefunden.</p>';
   $("sres").onclick=e=>{const b=e.target.closest("button");if(b){$("suchdlg").close();l[+b.dataset.i].a()}}}
@@ -444,7 +535,7 @@ $("lkk").onclick=()=>{if(!lkq.length)return;lkoffen=!lkoffen;$("lkk").innerHTML=
 $("lkj").onclick=()=>{lkq.shift();lkzeige()};$("lkn").onclick=()=>{if(lkq.length>1)lkq.push(lkq.shift());lkzeige()};
 const zert=()=>{$("zinhalt").innerHTML=`<p class="mono">PIXELVERSE ACADEMY</p><h2>Zertifikat</h2><p class="zname">${esc($("zname").value||"Dein Name")}</p><p>hat alle ${LEKT.length} Lektionen abgeschlossen und den Abschlusstest mit ${stats.best} von 10 richtigen Antworten bestanden.</p><p class="mono">${new Date().toLocaleDateString("de-CH")}</p>`};
 $("zname").oninput=zert;$("zdruck").onclick=()=>print();$("zzu").onclick=()=>$("zdlg").close();
-$("profil").onclick=e=>{
+$("profil").onclick=e=>{const w=e.target.closest(".wdh");if(w){gehe("academy");oeffne(+w.dataset.i)}
   if(e.target.id==="zert"){zert();$("zdlg").showModal()}
   if(e.target.id==="sich"){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("pixelverse-"))o[k]=localStorage.getItem(k)}
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download="pixelverse-fortschritt.json";a.click()}};
@@ -455,17 +546,91 @@ function heatBadges(){
   const f=Object.keys(fort).length,a=Object.keys(aufg).length,c=Object.keys(chall).length,N=LEKT.length;
   const B=[["Erste Lektion",f>=1],["Halbzeit",f>=N/2],["Alle Lektionen",f===N],["Alle Fotoaufgaben",a===N],["Quiz-Profi (9 von 10)",(stats.best||0)>=9],["7 Tage in Folge",serie()>=7],["10 Challenges",c>=10],["30 Challenges",c>=30],["5 Portfolio-Fotos",anzFotos>=5]];
   return `<h2>Aktivität</h2><div class="karte"><div class="heat">${zellen.join("")}</div><p class="erkl">Die letzten 12 Wochen. Ein farbiges Feld bedeutet: Du warst an diesem Tag aktiv.</p></div><h2>Abzeichen</h2><div class="abzeichen">${B.map(([n,ok])=>`<div class="abz${ok?" an":""}"><b>${ok?"✓":"○"}</b>${n}</div>`).join("")}</div>`}
+let einst=Object.assign({name:"",modus:"dunkel",exif:false,p1:"",p2:"",p3:"",p4:""},laden("einst",{}));einst.dash=Object.assign({lernen:1,fotos:1,gear:1,tipp:1},einst.dash||{});
+let gear=Object.assign({kameras:[],objektive:[],zubehoer:[]},laden("gear",{})),galerien=laden("galerien",[]),fotoListe=[];
+const esave=()=>sichere("einst",einst),pl=(n,e,m)=>n+" "+(n===1?e:m);
+function modusAnwenden(){const d=document.documentElement;if(einst.modus==="auto")d.removeAttribute("data-theme");else d.dataset.theme=einst.modus==="hell"?"light":"dark"}
+$("theme").onclick=()=>{const d=document.documentElement,dunkel=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;einst.modus=dunkel?"hell":"dunkel";esave();modusAnwenden()};modusAnwenden();
+function gearAus(){const c=f=>{const m={};fotoListe.forEach(x=>{const v=f(x.exif||{},x);if(v)m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5)},isos=fotoListe.map(x=>x.exif&&x.exif.iso).filter(Boolean);
+  return{kam:c(e=>e.kam),obj:c(e=>e.obj),brenn:c(e=>e.brenn&&Math.round(e.brenn)+" mm"),blende:c(e=>e.blende&&"f/"+e.blende),kat:c((e,x)=>x.kat),iso:isos.length?isos.reduce((a,b)=>a+b)/isos.length:0,top:c(e=>e.brenn&&Math.round(e.brenn)+" mm").map(a=>a[0])}}
+function fotoStat(){const g=gearAus();if(!fotoListe.length)return '<h2>Fotografie-Statistik</h2><div class="karte"><p class="erkl">Lade Fotos unter "Meine Fotos" hoch. Dann siehst du hier deine häufigste Kamera, Objektive, Brennweiten und ISO-Werte.</p></div>';
+  const li=a=>a.length?a.map(([k,n])=>`<div class="zeile"><span>${esc(k)}</span><b class="mono">${n}×</b></div>`).join(""):'<p class="erkl">Keine Daten</p>';
+  return `<h2>Fotografie-Statistik</h2><div class="statgrid"><div class="karte"><h4>Kameras</h4>${li(g.kam)}</div><div class="karte"><h4>Objektive</h4>${li(g.obj)}</div><div class="karte"><h4>Brennweiten</h4>${li(g.brenn)}</div><div class="karte"><h4>Blenden</h4>${li(g.blende)}</div></div><p class="erkl">Durchschnittlicher ISO-Wert: ${g.iso?Math.round(g.iso):"–"}. ${g.kat.map(([k,n])=>k+" ("+n+")").join(", ")}</p>`}
+$("schnell").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="sq1"){gehe("fotos");$("fup").click()}else if(b.id==="sq2"){gehe("academy");const nx=LEKT.findIndex((_,i)=>!fort[i]);if(nx>=0)oeffne(nx)}else if(b.dataset.t)gehe(b.dataset.t)};
+const gsave=()=>{sichere("gear",gear);gearZeigen()};
+$("gka").onclick=()=>{const m=$("gk2").value.trim();if(!m)return;gear.kameras.push({h:$("gk1").value.trim(),m,s:$("gk3").value,mp:$("gk4").value,k:$("gk5").value,n:$("gk6").value});["gk1","gk2","gk4","gk5","gk6"].forEach(i=>$(i).value="");gsave()};
+$("goa").onclick=()=>{const m=$("go2").value.trim();if(!m)return;gear.objektive.push({h:$("go1").value.trim(),m,bw:$("go3").value,bl:$("go4").value,st:$("go5").value,an:$("go6").value,bew:$("go7").value,n:$("go8").value});["go1","go2","go3","go4","go6","go7","go8"].forEach(i=>$(i).value="");gsave()};
+$("gza").onclick=()=>{const b=$("gz2").value.trim();if(!b)return;gear.zubehoer.push({t:$("gz1").value,b,n:$("gz3").value});["gz2","gz3"].forEach(i=>$(i).value="");gsave()};
+$("gbsp").onclick=()=>{gear.kameras.push({h:"Sony",m:"a6400",s:"APS-C",mp:"24",k:"",n:"Beispielprofil"});gear.objektive.push({h:"Tamron",m:"17–70mm f/2.8 Di III-A VC RXD",bw:"17–70 mm",bl:"f/2.8",st:"Ja",an:"Sony E"},{h:"Viltrox",m:"13mm f/1.4",bw:"13 mm",bl:"f/1.4",st:"Nein",an:"Sony E"},{h:"Sony",m:"E 70–350mm G OSS",bw:"70–350 mm",bl:"f/4.5–6.3",st:"Ja",an:"Sony E"});gsave()};
+function gearZeigen(){
+  const L=(a,fn,k)=>a.length?a.map((x,i)=>`<div class="zeile"><span>${fn(x)}</span><button class="kt" data-k="${k}" data-i="${i}">Entfernen</button></div>`).join(""):'<p class="erkl">Noch nichts eingetragen.</p>';
+  $("gkl").innerHTML=L(gear.kameras,x=>`<b>${esc(x.h)} ${esc(x.m)}</b><br><small>${esc(x.s)}${x.mp?" · "+esc(x.mp)+" MP":""}${x.n?" · "+esc(x.n):""}</small>`,"kameras");
+  $("gol").innerHTML=L(gear.objektive,x=>`<b>${esc(x.h)} ${esc(x.m)}</b><br><small>${esc(x.bw||"")} · ${esc(x.bl||"")}${x.an?" · "+esc(x.an):""}${x.st==="Ja"?" · stabilisiert":""}</small>`,"objektive");
+  $("gzl").innerHTML=L(gear.zubehoer,x=>`<b>${esc(x.t)}</b>: ${esc(x.b)}`,"zubehoer");
+  const g=gearAus(),li=a=>a.length?a.map(([k,n])=>`<div class="zeile"><span>${esc(k)}</span><b class="mono">${n}×</b></div>`).join(""):'<p class="erkl">Noch keine Daten. Lade Fotos mit Aufnahmedaten hoch.</p>';
+  $("gaus").innerHTML=`<div class="karte"><h4>Häufigste Objektive</h4>${li(g.obj)}</div><div class="karte"><h4>Bevorzugte Brennweiten</h4>${li(g.brenn)}</div><div class="karte"><h4>Blendenwerte</h4>${li(g.blende)}</div>`}
+["gkl","gol","gzl"].forEach(id=>$(id).onclick=e=>{const b=e.target.closest("button");if(b){gear[b.dataset.k].splice(+b.dataset.i,1);gsave()}});
+function einstellungen(){$("en").value=einst.name;$("em").value=einst.modus;$("ep1").value=einst.p1;$("ep2").value=einst.p2;$("ep3").value=einst.p3;$("ep4").value=einst.p4;$("ee").checked=!!einst.exif;
+  document.querySelectorAll("[data-d]").forEach(c=>c.checked=!!einst.dash[c.dataset.d])}
+[["en","name"],["ep1","p1"],["ep2","p2"],["ep3","p3"],["ep4","p4"]].forEach(([i,k])=>$(i).oninput=()=>{einst[k]=$(i).value;esave();start()});
+$("em").onchange=()=>{einst.modus=$("em").value;esave();modusAnwenden()};$("ee").onchange=()=>{einst.exif=$("ee").checked;esave()};
+document.querySelectorAll("[data-d]").forEach(c=>c.onchange=()=>{einst.dash[c.dataset.d]=c.checked?1:0;esave();start()});
+$("esich").onclick=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("pixelverse-"))o[k]=localStorage.getItem(k)}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download="pixelverse-fortschritt.json";a.click()};
+$("elad").onchange=async e=>{if(!e.target.files[0])return;try{const o=JSON.parse(await e.target.files[0].text());Object.entries(o).forEach(([k,v])=>k.startsWith("pixelverse-")&&localStorage.setItem(k,v));location.reload()}catch(x){}};
+let ebereit=false;$("ealles").onclick=()=>{if(!ebereit){ebereit=true;$("ealles").textContent="Wirklich alles löschen? Nochmals klicken";return}Object.keys(localStorage).filter(k=>k.startsWith("pixelverse-")).forEach(k=>localStorage.removeItem(k));indexedDB.deleteDatabase("pixelverse");setTimeout(()=>location.reload(),300)};
+const SCHW={"Grundlagen":"Einsteiger","Genres":"Mittel","Look und Bearbeitung":"Fortgeschritten"};
+let aufgF=laden("aufgfoto",{});
+function kursKarte(){const n=LEKT.length,f=Object.keys(fort).length,min=LEKT.reduce((a,l)=>a+parseInt(l.min),0);
+  return `<div class="karte kurs"><span class="mono">KURS</span><h3>Fotografie von Grund auf</h3><p>Vom Belichtungsdreieck bis zur Bildbearbeitung: ${n} Lektionen in ${KAPS.length} Kapiteln mit Quiz, Fotoaufgaben und Abschlusstest.</p><div class="kfakten"><span><b>Lernziele:</b> Kamera sicher beherrschen, Bilder gestalten, Fotos beurteilen und bearbeiten</span><span><b>Niveau:</b> Einsteiger bis Fortgeschritten</span><span><b>Lernzeit:</b> ca. ${min} Minuten</span><span><b>Aufbau:</b> ${KAPS.length} Kapitel, ${n} Lektionen</span><span><b>Status:</b> ${f===0?"Nicht begonnen":f===n?"Abgeschlossen":"In Bearbeitung ("+f+" von "+n+")"}</span></div><div class="bar"><i style="width:${100*f/n}%"></i></div></div>`}
+function wiederholung(){const l=Object.entries(stats.fehl||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).filter(a=>LEKT[a[0]]);
+  if(!l.length)return "";return `<h2>Wiederholungsbedarf</h2><div class="karte"><p class="erkl">Bei diesen Themen hattest du die meisten falschen Antworten.</p>${l.map(([i,n])=>`<div class="zeile"><span>${esc(LEKT[i].t)} <small>(${n} Fehler)</small></span><button class="kt wdh" data-i="${i}">Wiederholen</button></div>`).join("")}</div>`}
+function fotoWaehlen(cb){$("pgrid").innerHTML=fotoListe.map(f=>`<button data-id="${f.id}"><img src="${fUrl(f,"thumb")}" alt="${esc(f.titel)}"></button>`).join("")||'<p class="sub">Lade zuerst Fotos unter „Meine Fotos“ hoch.</p>';
+  $("pgrid").onclick=e=>{const b=e.target.closest("button");if(b){$("gpick").close();cb(+b.dataset.id)}};$("pok").onclick=()=>$("gpick").close();$("gpick").showModal()}
+let aktL=-1;
+function aufgFoto(i){aktL=i;
+  const f=fotoListe.find(x=>x.id===aufgF[i]),setze=id=>{aufgF[i]=id;sichere("aufgfoto",aufgF);aufg[i]=true;sichere("aufgaben",aufg);if(aktL!==i||!$("aufg"))return;$("aufg").checked=true;$("sta").classList.add("ok");aufgFoto(i)};
+  $("afoto").innerHTML=f?`<img src="${fUrl(f,"thumb")}" alt="${esc(f.titel)}"><button class="kt" id="alab">Im Frame Lab analysieren</button>`:"";
+  $("abtn").textContent=f?"Anderes Foto wählen":"Foto zur Aufgabe wählen";$("abtn").onclick=()=>fotoWaehlen(setze);
+  $("afup").onchange=async e=>{const x=e.target.files[0];if(!x)return;try{await fVerarbeite(x);await fLaden();setze(fotoListe[0].id)}catch(err){$("afoto").textContent="Dieses Format wird nicht unterstützt."}};
+  if(f)$("alab").onclick=()=>{const e=f.exif;gehe("lab");labOeffnen(new File([f.web||f.blob],f.titel+".jpg",{type:"image/jpeg"}),{Model:e.kam,LensModel:e.obj,FNumber:e.blende,ExposureTime:e.zeit,ISO:e.iso,FocalLength:e.brenn})};
+  $("areset").onclick=()=>{delete aufg[i];delete aufgF[i];sichere("aufgaben",aufg);sichere("aufgfoto",aufgF);oeffne(i)}}
+const EXTRA=[{f:"Eine grössere Blendenzahl wie f/16 bedeutet eine grössere Öffnung.",a:["Wahr","Falsch"],r:1,typ:"wf",li:0,e:"Es ist umgekehrt: f/16 ist eine kleine, f/1.8 eine grosse Öffnung."},
+ {f:"Ein höherer ISO-Wert macht das Bild heller, kann aber mehr Rauschen bringen.",a:["Wahr","Falsch"],r:0,typ:"wf",li:0,e:"Der Sensor verstärkt das Signal und damit auch das Rauschen."},
+ {f:"Teleobjektive vergrössern den Bildwinkel.",a:["Wahr","Falsch"],r:1,typ:"wf",li:1,e:"Sie verkleinern den Bildwinkel und holen Motive heran."},
+ {f:"Die Drittel-Regel verlangt, das Motiv immer in die Bildmitte zu setzen.",a:["Wahr","Falsch"],r:1,typ:"wf",li:2,e:"Sie setzt das Motiv auf Linien oder Schnittpunkte des Rasters."},
+ {f:"Die goldene Stunde liefert hartes, kühles Licht.",a:["Wahr","Falsch"],r:1,typ:"wf",li:3,e:"Sie liefert weiches, warmes Licht."},
+ {f:"RAW-Dateien enthalten mehr Bildinformation als JPEG.",a:["Wahr","Falsch"],r:0,typ:"wf",li:9,e:"Darum bieten sie mehr Spielraum in der Bearbeitung."},
+ {f:"Welche Mittel helfen, Bewegung einzufrieren? (mehrere richtig)",a:["Kurze Verschlusszeit","Hoher ISO-Wert","Lange Verschlusszeit","Grössere Blendenöffnung"],r:[0,1,3],typ:"multi",li:0,e:"Kurze Zeit friert ein. ISO und Blende gleichen das fehlende Licht aus."},
+ {f:"Was vergrössert die Schärfentiefe? (mehrere richtig)",a:["Kleinere Blendenöffnung, z. B. f/11","Grösserer Abstand zum Motiv","Offene Blende f/1.8","Sehr nahes Fokussieren"],r:[0,1],typ:"multi",li:0,e:"Kleine Öffnung und grösserer Abstand vergrössern die Schärfentiefe."},
+ {f:"Welche Lichtquellen wirken warm? (mehrere richtig)",a:["Kerzenlicht","Glühlampe","Bedeckter Himmel","Schatten bei blauem Himmel"],r:[0,1],typ:"multi",li:5,e:"Kerze und Glühlampe liegen im orangen Bereich, die anderen eher kühl."}];
+function pruefung(kap){
+  const pool=[...LEKT.flatMap((l,i)=>l.q.map(q=>Object.assign({typ:"mc",li:i},q))),...EXTRA].filter(q=>!kap||LEKT[q.li].kap===kap).sort(()=>Math.random()-.5).slice(0,10);
+  $("academy").innerHTML=`<button class="zurueck">‹ Alle Lektionen</button><h2>${kap?"Kapiteltest: "+kap:"Abschlusstest"}</h2><p class="sub">${pool.length} Fragen mit Einzelauswahl, Wahr oder Falsch und Mehrfachauswahl.</p><label class="chk"><input type="checkbox" id="pzeit"> Mit Zeitlimit (10 Minuten)</label><button class="cta" id="pstart">Test starten</button>`;
+  $("pstart").onclick=()=>pStart(pool,kap);scrollTo(0,0)}
+function pStart(pool,kap){
+  let ja=0,n=0,rest=600,tm=null;const limit=$("pzeit").checked;
+  $("academy").innerHTML=`<button class="zurueck">‹ Alle Lektionen</button><h2>${kap?"Kapiteltest: "+kap:"Abschlusstest"}</h2>${limit?'<p class="urteil mono" id="ptimer"></p>':""}<div id="quiz"></div><p class="urteil" id="fertig"></p>`;
+  const fertig=()=>{clearInterval(tm);document.querySelectorAll("#quiz button,#quiz input").forEach(b=>b.disabled=true);if(!kap)stats.best=Math.max(stats.best||0,ja);sichere("stats",stats);
+    $("fertig").textContent=`Ergebnis: ${ja} von ${pool.length} richtig${kap?"":" (Bestwert "+stats.best+")"}`;$("fertig").className="urteil "+(ja>=pool.length*.7?"gut":"schlecht")};
+  const bewerte=(i,ok)=>{const q=pool[i];if(ok)ja++;else{stats.fehl=stats.fehl||{};stats.fehl[q.li]=(stats.fehl[q.li]||0)+1;stats.nein++}$("e"+i).textContent=(ok?"Richtig. ":"Nicht ganz. ")+q.e;if(++n===pool.length)fertig()};
+  $("quiz").innerHTML=pool.map((q,i)=>`<div class="frage">${i+1}. ${q.f}</div>`+(q.typ==="multi"?q.a.map((a,k)=>`<label class="chk mopt"><input type="checkbox" data-n="${i}" data-k="${k}"> ${a}</label>`).join("")+`<button class="knopf mbtn" data-m="${i}">Antwort prüfen</button>`:q.a.map((a,k)=>`<button class="antw" data-n="${i}" data-k="${k}">${a}</button>`).join(""))+`<p class="erkl" id="e${i}"></p>`).join("");
+  $("quiz").onclick=e=>{const m=e.target.closest(".mbtn"),b=e.target.closest(".antw");
+    if(m&&!m.disabled){const i=+m.dataset.m,q=pool[i],bx=[...document.querySelectorAll(`input[data-n="${i}"]`)],ok=q.a.every((_,k)=>bx[k].checked===q.r.includes(k));
+      bx.forEach((c,k)=>{c.disabled=true;c.parentElement.classList.add(q.r.includes(k)?"richtig":"falsch2")});m.disabled=true;bewerte(i,ok);return}
+    if(!b||b.disabled)return;const i=+b.dataset.n,q=pool[i],bl=[...document.querySelectorAll(`.antw[data-n="${i}"]`)];
+    bl.forEach(x=>x.disabled=true);bl[q.r].classList.add("richtig");if(+b.dataset.k!==q.r)b.classList.add("falsch");bewerte(i,+b.dataset.k===q.r)};
+  if(limit){const z=()=>{if(!$("ptimer")){clearInterval(tm);return}$("ptimer").textContent="Zeit: "+Math.floor(rest/60)+":"+String(rest%60).padStart(2,"0");if(rest--<=0){$("ptimer").textContent="Zeit abgelaufen";fertig()}};z();tm=setInterval(z,1000)}
+  scrollTo(0,0)}
 start();
 </script>
 <script>
 const zeile=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:"";
-$("datei").onchange=async ev=>{
-  const f=ev.target.files[0];if(!f)return;
+async function labOeffnen(f,ov){
   const url=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});
   $("ergebnis").hidden=false;
-  const bild=$("vorschau");bild.onload=()=>{analyse(bild);palette(bild)};bild.src=url;
-  let x={};
-  try{if(typeof exifr!=="undefined")x=await exifr.parse(f,["Make","Model","LensModel","FNumber","ExposureTime","ISO","FocalLength","DateTimeOriginal"])||{}}catch(e){}
+  const bild=$("vorschau");bild.onload=()=>{analyse(bild);palette(bild)};bild.src=url;labBild(url);
+  let x=ov||{};
+  try{if(!ov&&typeof exifr!=="undefined")x=await exifr.parse(f)||{}}catch(e){}
   const zeit=x.ExposureTime?(x.ExposureTime<1?"1/"+Math.round(1/x.ExposureTime)+" s":x.ExposureTime+" s"):"";
   const html=zeile("Kamera",[x.Make,x.Model].filter(Boolean).join(" "))+zeile("Objektiv",x.LensModel)+zeile("Blende",x.FNumber?"f/"+x.FNumber:"")+zeile("Verschlusszeit",zeit)+zeile("ISO",x.ISO)+zeile("Brennweite",x.FocalLength?Math.round(x.FocalLength)+" mm":"")+zeile("Aufgenommen",x.DateTimeOriginal?new Date(x.DateTimeOriginal).toLocaleString("de-CH"):"");
   $("exif").innerHTML=html;
@@ -474,8 +639,9 @@ $("datei").onchange=async ev=>{
   if(x.ExposureTime&&x.FocalLength&&x.ExposureTime>1.5/x.FocalLength)h.push("Die Zeit ist länger als 1/Brennweite. Aus der Hand ist Verwackeln wahrscheinlich.");
   if(x.FNumber&&x.FNumber<=2.8)h.push("Offene Blende: geringe Schärfentiefe, der Fokus muss sitzen.");
   if(x.ISO>=3200)h.push("Hoher ISO-Wert: Rauschen in dunklen Bildteilen möglich.");
-  $("exifhinweis").textContent=h.join(" ");
-};
+  $("exifhinweis").textContent=h.join(" ");expoLab(x);
+}
+$("datei").onchange=ev=>ev.target.files[0]&&labOeffnen(ev.target.files[0]);
 function analyse(img){
   const w=256,h=Math.max(1,Math.round(w*img.naturalHeight/img.naturalWidth)),c=document.createElement("canvas");
   c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});g.drawImage(img,0,0,w,h);
@@ -515,7 +681,7 @@ $("vb").onchange=async e=>{if(e.target.files[0]){$("ib").src=await lies(e.target
 $("vs").oninput=()=>{$("ib").style.clipPath=`inset(0 0 0 ${$("vs").value}%)`};
 $("stat").onchange=async ev=>{
   const fs=[...ev.target.files],daten=[];
-  for(const f of fs){try{const x=await exifr.parse(f,["FocalLength","FNumber","ISO"]);if(x&&(x.FocalLength||x.FNumber||x.ISO))daten.push(x)}catch(e){}}
+  for(const f of fs){try{const x=await exifr.parse(f);if(x&&(x.FocalLength||x.FNumber||x.ISO))daten.push(x)}catch(e){}}
   const gr={Brennweite:[x=>x.FocalLength,[[24,"unter 24 mm"],[50,"24 bis 50 mm"],[100,"50 bis 100 mm"],[1e9,"über 100 mm"]]],
     Blende:[x=>x.FNumber,[[2.8,"f/2.8 oder offener"],[5.6,"f/2.8 bis 5.6"],[11,"f/5.6 bis 11"],[1e9,"über f/11"]]],
     ISO:[x=>x.ISO,[[200,"bis 200"],[800,"200 bis 800"],[3200,"800 bis 3200"],[1e9,"über 3200"]]]};
@@ -569,48 +735,233 @@ $("skk").innerHTML=SK.map(([n,t],i)=>`<div class="regler"><label for="sk${i}">${
 const skr=()=>{const v=SK.map((_,i)=>+$("sk"+i).value);v.forEach((x,i)=>$("skv"+i).textContent=x);const m=v.reduce((a,b)=>a+b)/v.length;
   $("skout").textContent=`Gesamt ${m.toFixed(1)} von 5. ${m>=4?"Starkes Foto.":m>=3?"Solide, mit Luft nach oben.":"Hier steckt Potenzial."} Am meisten gewinnst du bei: ${SK[v.indexOf(Math.min(...v))][0]}.`};
 SK.forEach((_,i)=>$("sk"+i).oninput=skr);skr();
+
+/* Kamera-Berater */
+const berater=()=>{const z=$("kq1").value,b=+$("kq2").value,g=$("kq3").value,e=$("kq4").value;let t;
+  if(b===0&&g==="klein")t="Ein gutes Smartphone oder eine Kompaktkamera. Für den Einstieg reicht das völlig.";
+  else if(b===0)t="Eine günstige spiegellose Kamera mit Kit-Objektiv oder eine gebrauchte Einsteiger-Systemkamera.";
+  else if(z==="tier")t="Eine spiegellose Kamera mit schnellem Autofokus und Serienbild, dazu ein Tele-Zoom ab 200 mm"+(b===2?", gern Vollformat.":".");
+  else if(z==="studio")t="Eine Kamera mit gutem Sensor (APS-C oder Vollformat) und eine lichtstarke Festbrennweite (50 oder 85 mm), dazu Blitz oder Dauerlicht.";
+  else if(z==="reise")t=g==="klein"?"Eine kompakte spiegellose APS-C-Kamera oder eine Premium-Kompaktkamera mit Zoom. Leicht und vielseitig.":"Eine spiegellose APS-C- oder Vollformatkamera mit Allround-Zoom und einer lichtstarken Festbrennweite.";
+  else t=`Eine spiegellose Systemkamera (${b===2?"Vollformat":"APS-C"}) mit Allround-Zoom und einer lichtstarken Festbrennweite.`;
+  $("kout").textContent=t+(e==="a"?" Als Anfänger lohnt es sich, zuerst die Grundlagen zu üben, bevor du viel investierst.":"")};
+["kq1","kq2","kq3","kq4"].forEach(id=>$(id).onchange=berater);berater();
+
+/* Belichtungs-Training */
+const SZ=[{n:"Sonniger Tag, ein Kind rennt",ev:15,ziel:"Zeit 1/500 s oder kürzer",ok:(N,d)=>d>=500},{n:"Porträt im Schatten",ev:12,ziel:"Blende f/2.8 oder offener",ok:N=>N<=2.8},
+ {n:"Landschaft bei Bewölkung",ev:12,ziel:"Blende f/8 oder kleiner und ISO höchstens 400",ok:(N,d,i)=>N>=8&&i<=400},{n:"Innenraum am Fenster",ev:8,ziel:"ISO höchstens 1600 und Zeit 1/60 s oder kürzer",ok:(N,d,i)=>i<=1600&&d>=60},
+ {n:"Sonnenuntergang mit Stativ",ev:10,ziel:"ISO 100 und Blende f/8 oder kleiner",ok:(N,d,i)=>i===100&&N>=8},{n:"Stadt in der blauen Stunde mit Stativ",ev:6,ziel:"ISO höchstens 400 und Blende f/5.6 oder kleiner",ok:(N,d,i)=>i<=400&&N>=5.6}];
+const BZ=[2000,1000,500,250,125,60,30,15,8,4,2,1];let bsz,btr=0,bve=0;
+$("bb").innerHTML=BL.map(n=>`<option value="${n}"${n===5.6?" selected":""}>f/${n}</option>`).join("");
+$("bz").innerHTML=BZ.map(n=>`<option value="${n}"${n===125?" selected":""}>${n===1?"1 s":"1/"+n}</option>`).join("");
+$("bi").innerHTML=IS.map(n=>`<option value="${n}">${n}</option>`).join("");
+const bneu=()=>{bsz=SZ[Math.floor(Math.random()*SZ.length)];$("bszene").textContent=`${bsz.n}. Ziel: ${bsz.ziel}.`;$("bout").textContent="Stelle Blende, Zeit und ISO ein und drücke Prüfen.";$("bout").className="urteil"};
+$("bneu").onclick=bneu;
+$("bprf").onclick=()=>{const N=+$("bb").value,den=+$("bz").value,iso=+$("bi").value,st=Math.log2(iso/100)+bsz.ev-Math.log2(N*N*den),hell=Math.abs(st)<=.7,ziel=bsz.ok(N,den,iso);bve++;
+  if(hell&&ziel){btr++;$("bout").textContent="Perfekt! Gut belichtet und das Ziel ist erreicht.";$("bout").className="urteil gut"}
+  else{$("bout").textContent=(hell?"Die Belichtung stimmt":st<0?`Zu dunkel (${Math.abs(st).toFixed(1)} Blenden)`:`Zu hell (${st.toFixed(1)} Blenden)`)+(ziel?", das Ziel ist erreicht.":", aber das Ziel ist nicht erreicht.");$("bout").className="urteil schlecht"}
+  $("bpunkte").textContent=`Treffer: ${btr} von ${bve}`};
+bneu();
+/* Packlisten */
+const PACK={"Tagesausflug":["Kamera mit geladenem Akku","Ersatzakku","Leere Speicherkarte","Reinigungstuch für die Linse","Ein Objektiv für alles","Wasser und Snack"],"Reise":["Kamera und 1 bis 2 Objektive","Ladegerät und Adapter","Mindestens zwei Speicherkarten","Powerbank","Kleines Stativ","Datensicherung (Laptop oder Cloud)"],
+ "Nacht und Sterne":["Stativ","Fernauslöser oder Selbstauslöser","Stirnlampe mit Rotlicht","Ersatzakkus (Kälte entlädt schneller)","Warme Kleidung","Sternkarte oder App"],"Regen":["Regenhülle oder Plastiktüte","Mikrofasertücher","Silicagel-Beutel","Wasserdichte Tasche","Objektivdeckel griffbereit"]};
+let pk=laden("pack",{}),pkw=Object.keys(PACK)[0];
+function pack(){$("pkchips").innerHTML=Object.keys(PACK).map(k=>`<button data-k="${k}" aria-pressed="${k===pkw}">${k}</button>`).join("");
+  $("pklist").innerHTML=PACK[pkw].map((x,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${pk[pkw+i]?"checked":""}> ${x}</label>`).join("")}
+$("pkchips").onclick=e=>{const b=e.target.closest("button");if(b){pkw=b.dataset.k;pack()}};
+$("pklist").onchange=e=>{const k=pkw+e.target.dataset.i;if(e.target.checked)pk[k]=true;else delete pk[k];sichere("pack",pk)};
+pack();
+/* Foto-Spots */
+let spots=laden("spots",[]);
+function spotZeigen(){$("splist").innerHTML=spots.map((s,i)=>`<div class="zeile"><span><b>${esc(s.o)}</b><br><small>${esc(s.z)}${s.z&&s.n?" · ":""}${esc(s.n)}</small></span><button class="kt" data-i="${i}">Löschen</button></div>`).join("")||'<p class="erkl">Noch keine Spots. Trag Orte ein, die du fotografieren willst.</p>'}
+$("spadd").onclick=()=>{const o=$("spo").value.trim();if(!o)return;spots.unshift({o,z:$("spz").value.trim(),n:$("spn").value.trim()});sichere("spots",spots);["spo","spz","spn"].forEach(id=>$(id).value="");spotZeigen()};
+$("splist").onclick=e=>{const b=e.target.closest("button");if(b){spots.splice(+b.dataset.i,1);sichere("spots",spots);spotZeigen()}};
+spotZeigen();
+
+/* Frame Lab in Bereiche gliedern */
+(function(){const G={"Schärfentiefe-Rechner":"Rechner","Gleichwertige Belichtung":"Rechner","Rechner":"Rechner","Belichtungs-Training":"Training","Kamera-Berater":"Training","Selbstkritik-Check":"Training","Licht-Planer":"Planung","Composition Lab":"Komposition","Sharpness Lab":"Schärfe","Zuschneiden und Export":"Analyse","Foto-Vergleich":"Vergleich","Meine Aufnahme-Statistik":"Analyse"};
+  const lab=$("lab");let g="Analyse";[...lab.children].forEach((el,i)=>{if(!i)return;if(el.tagName==="H2"&&G[el.textContent])g=G[el.textContent];el.dataset.g=g});
+  const nav=document.createElement("div");nav.className="chips";nav.id="labnav";
+  nav.innerHTML=["Analyse","Komposition","Schärfe","Vergleich","Rechner","Training","Planung"].map(n=>`<button data-g="${n}" aria-pressed="${n==="Analyse"}">${n}</button>`).join("");lab.children[0].after(nav);
+  const zeige=n=>{lab.querySelectorAll(":scope>[data-g]").forEach(el=>el.classList.toggle("gverb",el.dataset.g!==n));nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===n))};
+  nav.onclick=e=>{const b=e.target.closest("button");if(b)zeige(b.dataset.g)};zeige("Analyse")})();
+
+/* Exposure Lab */
+function expoLab(x){const t=[];
+  if(x.FNumber)t.push(`Blende f/${x.FNumber}: ${x.FNumber<=2.8?"grosse Öffnung, viel Licht, geringe Schärfentiefe":x.FNumber<=8?"mittlere Öffnung, guter Kompromiss aus Schärfe und Tiefe":"kleine Öffnung, grosse Schärfentiefe, bei sehr kleiner Blende leichte Beugungsunschärfe"}.`);
+  if(x.ISO)t.push(`ISO ${x.ISO}: ${x.ISO<=400?"niedrig, wenig Rauschen":x.ISO<=1600?"mittel, Rauschen je nach Kamera sichtbar":"hoch, Rauschen wahrscheinlich"}.`);
+  if(x.ExposureTime)t.push(`Zeit ${fz(x.ExposureTime)}: ${x.ExposureTime<=1/500?"friert schnelle Bewegung ein":x.ExposureTime<=1/60?"geeignet für ruhige Motive aus der Hand":"lang, Stativ oder feste Auflage nötig"}.`);
+  if(x.FocalLength)t.push(`Brennweite ${Math.round(x.FocalLength)} mm.`);
+  $("exlab").innerHTML=t.length?"<b>Belichtungsanalyse</b><ul>"+t.map(a=>"<li>"+a+"</li>").join("")+'</ul><p class="erkl">Ob eine Einstellung sinnvoll war, hängt von Motiv und Absicht ab. Das sind Orientierungswerte, keine Bewertung.</p>':""}
+/* Composition Lab */
+const LG=["Drittel","Mitte","Diagonalen","Goldener Schnitt","Goldene Spirale","Symmetrie"];let cg={Drittel:true};
+$("cg").innerHTML=LG.map(n=>`<button data-n="${n}" aria-pressed="${!!cg[n]}">${n}</button>`).join("");
+function cZeichne(){const p=[],L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
+  if(cg.Drittel)p.push(L(33.33,0,33.33,100),L(66.67,0,66.67,100),L(0,33.33,100,33.33),L(0,66.67,100,66.67));
+  if(cg.Mitte)p.push(L(50,0,50,100),L(0,50,100,50));
+  if(cg.Diagonalen)p.push(L(0,0,100,100),L(100,0,0,100));
+  if(cg["Goldener Schnitt"])p.push(L(38.2,0,38.2,100),L(61.8,0,61.8,100),L(0,38.2,100,38.2),L(0,61.8,100,61.8));
+  if(cg.Symmetrie)p.push(L(50,0,50,100));
+  if(cg["Goldene Spirale"]){const b=Math.log(1.618)/(Math.PI/2),pt=[];for(let t=0;t<=4*Math.PI;t+=.1)pt.push([Math.exp(b*t)*Math.cos(t),Math.exp(b*t)*Math.sin(t)]);
+    const xs=pt.map(a=>a[0]),ys=pt.map(a=>a[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    p.push(`<polyline fill="none" points="${pt.map(([x,y])=>(2+96*(x-x0)/(x1-x0)).toFixed(1)+","+(2+96*(y-y0)/(y1-y0)).toFixed(1)).join(" ")}"/>`)}
+  $("csvg").innerHTML=p.join("")}
+$("cg").onclick=e=>{const b=e.target.closest("button");if(b){cg[b.dataset.n]=!cg[b.dataset.n];b.setAttribute("aria-pressed",!!cg[b.dataset.n]);cZeichne()}};
+/* Sharpness Lab */
+function labBild(u){$("cimg").src=u;$("cb").hidden=false;$("cmsg").hidden=true;cZeichne();$("simg").src=u;$("sb").hidden=false;$("smsg").hidden=true;$("slupe").hidden=false;$("lupe").style.backgroundImage=`url(${u})`}
+$("sb").onpointermove=$("sb").onclick=e=>{const im=$("simg"),r=im.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;if(px<0||px>1||py<0||py>1)return;
+  const nw=im.naturalWidth,nh=im.naturalHeight,lp=$("lupe");lp.style.backgroundSize=nw+"px "+nh+"px";lp.style.backgroundPosition=`${-(px*nw-130)}px ${-(py*nh-130)}px`;if(e.type==="click")schaerfe(im,px,py)};
+function schaerfe(im,px,py){try{const c=document.createElement("canvas"),s=96;c.width=c.height=s;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,px*im.naturalWidth-s/2,py*im.naturalHeight-s/2,s,s,0,0,s,s);
+  const d=x.getImageData(0,0,s,s).data,g=[];for(let i=0;i<d.length;i+=4)g.push(.299*d[i]+.587*d[i+1]+.114*d[i+2]);let sum=0,sq=0,n=0;
+  for(let y=1;y<s-1;y++)for(let xx=1;xx<s-1;xx++){const v=4*g[y*s+xx]-g[y*s+xx-1]-g[y*s+xx+1]-g[(y-1)*s+xx]-g[(y+1)*s+xx];sum+=v;sq+=v*v;n++}
+  $("swert").textContent=`Schärfe-Wert an dieser Stelle: ${Math.round(sq/n-(sum/n)**2)} (höher bedeutet mehr feine Details)`}catch(e){}}
+/* Compare Lab: EXIF-Vergleich und synchroner Zoom */
+const vf={};
+async function exLese(f){let x={};try{if(typeof exifr!=="undefined")x=await exifr.parse(f)||{}}catch(e){}return x}
+async function vlade(k,e){const f=e.target.files[0];if(!f)return;vf[k]=await exLese(f);const u=await lies(f);$("i"+k).src=u;$("si"+k).src=u;vzeige();vtab()}
+$("va").onchange=e=>vlade("a",e);$("vb").onchange=e=>vlade("b",e);
+$("sz2").oninput=()=>{[$("sia"),$("sib")].forEach(i=>i.style.width=$("sz2").value+"%")};
+let sync=false;[["sba","sbb"],["sbb","sba"]].forEach(([a,b])=>$(a).onscroll=()=>{if(sync)return;sync=true;$(b).scrollLeft=$(a).scrollLeft;$(b).scrollTop=$(a).scrollTop;requestAnimationFrame(()=>sync=false)});
+function vtab(){if(!vf.a||!vf.b){$("vtab").innerHTML="";return}
+  const z=[["Kamera",x=>[x.Make,x.Model].filter(Boolean).join(" ")],["Objektiv",x=>x.LensModel],["Blende",x=>x.FNumber&&"f/"+x.FNumber],["ISO",x=>x.ISO],["Verschlusszeit",x=>fz(x.ExposureTime)],["Brennweite",x=>x.FocalLength&&Math.round(x.FocalLength)+" mm"]];
+  $("vtab").innerHTML='<table><thead><tr><th>Einstellung</th><th>Foto A</th><th>Foto B</th></tr></thead><tbody>'+z.map(([k,f])=>{const a=f(vf.a)||"–",b=f(vf.b)||"–";return `<tr class="${a!==b?"diff":""}"><td>${k}</td><td>${esc(a)}</td><td>${esc(b)}</td></tr>`}).join("")+"</tbody></table>"}
 </script>
 <script>
+/* Meine Fotos: Bibliothek mit EXIF, Filtern und Verwaltung */
 const db=()=>new Promise((ok,err)=>{const r=indexedDB.open("pixelverse",1);r.onupgradeneeded=()=>r.result.createObjectStore("fotos",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>err(r.error)});
 const zugriff=async(modus,f)=>{const d=await db();return new Promise((ok,err)=>{const t=d.transaction("fotos",modus),q=f(t.objectStore("fotos"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>err(t.error)})};
-let fotos=[],sicht=[],offen=null,album="",si=0,timer=null;
-
-async function neuLaden(){
-  try{fotos=(await zugriff("readonly",s=>s.getAll())).sort((a,b)=>b.id-a.id)}catch(e){fotos=[]}
-  anzFotos=fotos.length;start();
-  const namen=[...new Set(fotos.map(f=>f.album).filter(Boolean))].sort();
-  if(album&&!namen.includes(album))album="";
-  $("chips").innerHTML=namen.length?[["","Alle"],...namen.map(n=>[n,n])].map(([w,t])=>`<button data-a="${esc(w)}" aria-pressed="${w===album}">${esc(t)}</button>`).join(""):"";
-  $("albumliste").innerHTML=namen.map(n=>`<option value="${esc(n)}">`).join("");
-  sicht=fotos.filter(f=>!album||f.album===album);
-  $("galerie").innerHTML=sicht.map((f,i)=>`<button data-i="${i}"><img src="${URL.createObjectURL(f.blob)}" alt="${esc(f.titel)}"><span>${esc(f.titel)}</span></button>`).join("")||'<p class="sub">Noch leer. Füg dein erstes Foto hinzu.</p>';
+const urlCache={};
+function fUrl(f,k){const key=f.id+k;if(!urlCache[key])urlCache[key]=URL.createObjectURL(k==="thumb"?(f.thumb||f.web||f.blob):(f.web||f.blob));return urlCache[key]}
+const fz=t=>t?(t<1?"1/"+Math.round(1/t)+" s":t+" s"):"";
+let aktF=null,fsicht=[],loeschBereit=false;
+async function fLaden(){
+  try{fotoListe=(await zugriff("readonly",s=>s.getAll())).sort((a,b)=>b.id-a.id)}catch(e){fotoListe=[]}
+  fotoListe.forEach(f=>{f.exif=f.exif||{};f.tags=f.tags||"";f.kat=f.kat||"";f.text=f.text||""});
+  anzFotos=fotoListe.length;if(window.galerienMigrieren)galerienMigrieren();fRender();start();
 }
-$("chips").onclick=e=>{const b=e.target.closest("button");if(b){album=b.dataset.a;neuLaden()}};
-$("pfoto").onchange=async ev=>{
-  for(const f of ev.target.files){
-    const bm=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement("canvas");
-    c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
-    const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
-    await zugriff("readwrite",s=>s.put({id:Date.now()+Math.random(),titel:f.name.replace(/\.[^.]+$/,""),album,text:"",blob}));
-  }
-  ev.target.value="";neuLaden();
-};
-$("galerie").onclick=e=>{const b=e.target.closest("button");if(!b)return;offen=sicht[+b.dataset.i];
-  $("gross").src=URL.createObjectURL(offen.blob);$("titel").value=offen.titel;$("albumfeld").value=offen.album||"";$("beschr").value=offen.text||"";$("box").showModal()};
-const speichern=async()=>{offen.titel=$("titel").value;offen.album=$("albumfeld").value.trim();offen.text=$("beschr").value;await zugriff("readwrite",s=>s.put(offen));neuLaden()};
-["titel","albumfeld","beschr"].forEach(id=>$(id).onchange=speichern);
-$("zu").onclick=()=>$("box").close();
-$("loeschen").onclick=async()=>{await zugriff("readwrite",s=>s.delete(offen.id));$("box").close();neuLaden()};
-
-/* Diashow */
-const zeige=()=>{const f=sicht[si];$("sbild").src=URL.createObjectURL(f.blob);$("sinfo").textContent=f.titel+(f.text?" – "+f.text:"")};
-function auto(an){clearInterval(timer);timer=null;$("sp").textContent=an?"⏸":"▶";if(an&&sicht.length>1)timer=setInterval(()=>{si=(si+1)%sicht.length;zeige()},4000)}
-$("diashow").onclick=()=>{if(!sicht.length)return;si=0;zeige();$("show").showModal();auto(true)};
-$("sz").onclick=()=>{si=(si-1+sicht.length)%sicht.length;zeige()};
-$("sw").onclick=()=>{si=(si+1)%sicht.length;zeige()};
-$("sp").onclick=()=>auto(!timer);$("sx").onclick=()=>$("show").close();$("show").onclose=()=>auto(false);
+async function fVerarbeite(f){
+  const bm=await createImageBitmap(f);
+  const mk=(max,q)=>{const k=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",q))};
+  let x={};try{if(typeof exifr!=="undefined")x=await exifr.parse(f)||{}}catch(e){}
+  const ex={kam:[x.Make,x.Model].filter(Boolean).join(" ").replace(/^(\w+) \1\b/i,"$1"),obj:x.LensModel||"",blende:x.FNumber||0,iso:x.ISO||0,zeit:x.ExposureTime||0,brenn:x.FocalLength||0,korr:x.ExposureCompensation==null?null:x.ExposureCompensation,datum:x.DateTimeOriginal?new Date(x.DateTimeOriginal).toISOString():"",w:bm.width,h:bm.height,blitz:typeof x.Flash==="string"?(/did not fire|No flash/i.test(x.Flash)?"Nein":"Ja"):(x.Flash&&typeof x.Flash==="object"?(x.Flash.fired?"Ja":"Nein"):""),sw:x.Software||"",gps:!!(x.latitude||x.GPSLatitude)};
+  const web=await mk(2000,.88),thumb=await mk(480,.8);
+  await zugriff("readwrite",s=>s.put({id:Date.now()+Math.random(),titel:f.name.replace(/\.[^.]+$/,""),text:"",kat:"",tags:"",fav:false,exif:ex,web,thumb}));
+}
+$("fup").onchange=async ev=>{const fs=[...ev.target.files];let i=0;
+  for(const f of fs){$("finfo").textContent=`Verarbeite ${++i} von ${fs.length}: ${f.name}`;try{await fVerarbeite(f)}catch(e){$("finfo").textContent="Fehler bei "+f.name+" (Format nicht unterstützt?)";await new Promise(r=>setTimeout(r,1500))}}
+  ev.target.value="";fLaden()};
+function fRender(){
+  const q=$("fsuche").value.toLowerCase(),kam=$("fkam").value,obj=$("fobj").value,kat=$("fkat").value,fav=$("ffav").checked,so=$("fsort").value;
+  const opt=(el,vals,alle)=>{const cur=el.value;el.innerHTML=`<option value="">${alle}</option>`+[...new Set(vals.filter(Boolean))].sort().map(v=>`<option${v===cur?" selected":""}>${esc(v)}</option>`).join("")};
+  opt($("fkam"),fotoListe.map(f=>f.exif.kam),"Alle Kameras");opt($("fobj"),fotoListe.map(f=>f.exif.obj),"Alle Objektive");opt($("fkat"),fotoListe.map(f=>f.kat),"Alle Kategorien");
+  const kam2=$("fkam").value,obj2=$("fobj").value,kat2=$("fkat").value;
+  let l=fotoListe.filter(f=>(!q||(f.titel+" "+f.tags).toLowerCase().includes(q))&&(!kam2||f.exif.kam===kam2)&&(!obj2||f.exif.obj===obj2)&&(!kat2||f.kat===kat2)&&(!fav||f.fav));
+  if(so==="alt")l=[...l].reverse();if(so==="name")l=[...l].sort((a,b)=>a.titel.localeCompare(b.titel));
+  fsicht=l;$("finfo").textContent=`${l.length} von ${fotoListe.length} Fotos`;
+  $("fgrid").innerHTML=l.map((f,i)=>`<button data-i="${i}"><img src="${fUrl(f,"thumb")}" alt="${esc(f.titel)}" loading="lazy">${f.fav?"<i>★</i>":""}<span>${esc(f.titel)}</span></button>`).join("")||'<p class="sub">Noch keine Fotos. Lade dein erstes Foto hoch.</p>';
+}
+["fsuche","fkam","fobj","fkat","fsort","ffav"].forEach(id=>$(id).oninput=fRender);
+$("fgrid").onclick=e=>{const b=e.target.closest("button");if(b)fOeffne(fsicht[+b.dataset.i])};
+const setFav2=()=>$("ffav2").textContent=aktF.fav?"★ Favorit":"☆ Favorit";
+function fOeffne(f){aktF=f;loeschBereit=false;$("floesch").textContent="Löschen";$("fmsg").textContent="";
+  $("fimg").src=fUrl(f,"web");$("ft2").value=f.titel;$("fb2").value=f.text;$("fk2").value=f.kat;$("fs2").value=f.tags;setFav2();
+  $("fg2").innerHTML='<option value="">Galerie wählen …</option>'+galerien.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("");
+  const e=f.exif,r=(k,v)=>`<dt>${k}</dt><dd>${v||'<span class="fehlt">nicht vorhanden</span>'}</dd>`,g=t=>`<dt class="gruppe">${t}</dt><dd></dd>`;
+  $("fexif").innerHTML=g("Kamera")+r("Kamera",esc(e.kam))+r("Objektiv",esc(e.obj))+g("Belichtung")+r("Blende",e.blende?"f/"+e.blende:"")+r("ISO",e.iso)+r("Verschlusszeit",fz(e.zeit))+r("Brennweite",e.brenn?Math.round(e.brenn)+" mm":"")+r("Belichtungskorrektur",e.korr==null?"":(e.korr>0?"+":"")+e.korr+" EV")+g("Aufnahme")+r("Datum",e.datum?new Date(e.datum).toLocaleString("de-CH"):"")+r("Blitz",e.blitz)+g("Bild")+r("Grösse",e.w?e.w+" × "+e.h+" px":"")+r("Software",esc(e.sw))+r("GPS",e.gps?"vorhanden (wird nie veröffentlicht)":"nein");
+  $("fbox").showModal();}
+const fSave=async()=>{aktF.titel=$("ft2").value;aktF.text=$("fb2").value;aktF.kat=$("fk2").value.trim();aktF.tags=$("fs2").value;await zugriff("readwrite",s=>s.put(aktF));fRender()};
+["ft2","fb2","fk2","fs2"].forEach(id=>$(id).onchange=fSave);
+$("ffav2").onclick=async()=>{aktF.fav=!aktF.fav;setFav2();await zugriff("readwrite",s=>s.put(aktF));fRender();start()};
+$("fg2").onchange=()=>{const g=galerien.find(x=>x.id===$("fg2").value);if(g){if(!g.fotos.includes(aktF.id)){g.fotos.push(aktF.id);sichere("galerien",galerien)}$("fmsg").textContent="Zur Galerie „"+g.name+"“ hinzugefügt."}$("fg2").value=""};
+$("flab").onclick=()=>{const e=aktF.exif;$("fbox").close();gehe("lab");labOeffnen(new File([aktF.web||aktF.blob],aktF.titel+".jpg",{type:"image/jpeg"}),{Model:e.kam,LensModel:e.obj,FNumber:e.blende,ExposureTime:e.zeit,ISO:e.iso,FocalLength:e.brenn,DateTimeOriginal:e.datum})};
+$("floesch").onclick=async()=>{if(!loeschBereit){loeschBereit=true;$("floesch").textContent="Wirklich löschen?";return}
+  await zugriff("readwrite",s=>s.delete(aktF.id));galerien.forEach(g=>g.fotos=g.fotos.filter(i=>i!==aktF.id));sichere("galerien",galerien);$("fbox").close();fLaden()};
+$("fzu").onclick=()=>$("fbox").close();
+fLaden();
+</script>
+<script>
+/* Portfolio: Galerien, Status, Layouts, Diashow und Export als Webseite */
+const STAT={privat:"Privat",oeffentlich:"Öffentlich",unlisted:"Nicht gelistet",entwurf:"Entwurf",archiv:"Archiviert"};
+let offeneG=null,gLoesch=false,ss={l:[],i:0,t:null};
+const gsp=()=>sichere("galerien",galerien),gFind=id=>galerien.find(x=>x.id===id),fFind=id=>fotoListe.find(x=>x.id===id);
+const neueG=(name,beschr="",status="privat")=>{const g={id:Date.now().toString(36)+Math.floor(Math.random()*999),name,beschr,status,layout:"masonry",spalten:3,abstand:10,fotos:[],titel:null};galerien.push(g);return g};
+const stOpt=s=>Object.entries(STAT).map(([k,v])=>`<option value="${k}"${k===s?" selected":""}>${v}</option>`).join("");
+function galerienMigrieren(){let ge=false;fotoListe.forEach(f=>{if(f.album){let g=galerien.find(x=>x.name===f.album)||neueG(f.album);if(!g.fotos.includes(f.id))g.fotos.push(f.id);f.album="";zugriff("readwrite",s=>s.put(f));ge=true}});if(ge)gsp()}
+function galerieZeigen(){const g=gFind(offeneG);if(!g){offeneG=null;return gListe()}gAnsicht(g)}
+function gListe(){
+  $("portfolio").innerHTML=`<div class="kopfzeile"><h2>Portfolio</h2><span><button class="knopf2" id="gexp">Als Webseite exportieren</button> <button class="cta" id="gneu">Neue Galerie</button></span></div>
+  <p class="erkl" id="gmsg">Dein Portfolio besteht aus Galerien. Mit dem Export erzeugst du eine fertige Portfolio-Webseite (portfolio.html), die du auf GitHub hochlädst. Öffentliche Galerien erscheinen im Menü, nicht gelistete nur über ihren Link, alles andere bleibt privat.</p>
+  <div class="gneu karte" id="gform" hidden><div class="raster"><label>Name<input id="gn1"></label><label>Status<select id="gn2">${stOpt("privat")}</select></label><label>Beschreibung<input id="gn3"></label></div><button class="knopf" id="gok" style="margin-top:12px">Galerie erstellen</button></div>
+  <div class="ggrid">${galerien.map(g=>{const c=fFind(g.titel)||fFind(g.fotos[0]);return `<button class="gkarte${g.status==="archiv"?" arch":""}" data-id="${g.id}"><div class="gcover">${c?`<img src="${fUrl(c,"thumb")}" alt="">`:"<small>leer</small>"}</div><b>${esc(g.name)}</b><small>${g.fotos.length} Fotos</small><span class="marke st-${g.status}">${STAT[g.status]}</span></button>`}).join("")||'<p class="sub">Noch keine Galerie. Erstelle deine erste.</p>'}</div>`}
+function gAnsicht(g){
+  $("portfolio").innerHTML=`<button class="zurueck" id="gzur">‹ Alle Galerien</button><div class="gkopf"><div class="raster"><label>Name<input id="ga1" value="${esc(g.name)}"></label><label>Status<select id="ga2">${stOpt(g.status)}</select></label><label>Layout<select id="ga3"><option value="raster"${g.layout==="raster"?" selected":""}>Raster</option><option value="masonry"${g.layout==="masonry"?" selected":""}>Masonry</option></select></label><label>Bilder pro Zeile<select id="ga4">${[2,3,4,5].map(n=>`<option${n===g.spalten?" selected":""}>${n}</option>`).join("")}</select></label><label>Abstand<input id="ga5" type="range" min="0" max="24" value="${g.abstand}"></label></div>
+  <label>Beschreibung<textarea id="ga6" rows="2">${esc(g.beschr)}</textarea></label><div class="aktionen"><button class="cta" id="gadd">Fotos hinzufügen</button><button class="knopf2" id="gshow">▶ Diashow</button><button class="knopf2" id="gdup">Duplizieren</button><button class="knopf2" id="garch">Archivieren</button><button class="kt" id="gdel">Galerie löschen</button></div></div>
+  <div class="gal ${g.layout}" style="--sp:${g.spalten};--ab:${g.abstand}px">${g.fotos.map(fFind).filter(Boolean).map((f,k)=>`<div class="gitem" data-k="${k}"><img src="${fUrl(f,"web")}" alt="${esc(f.titel)}"><div class="gtools"><button data-a="l" aria-label="Nach vorne">◀</button><button data-a="t" aria-label="Als Titelbild">${g.titel===f.id?"★":"☆"}</button><button data-a="r" aria-label="Nach hinten">▶</button><button data-a="x" aria-label="Entfernen">✕</button></div></div>`).join("")||'<p class="sub">Diese Galerie ist leer. Füge Fotos aus „Meine Fotos“ hinzu.</p>'}</div>`}
+$("portfolio").onclick=e=>{
+  const t=e.target,b=t.closest("button"),g=gFind(offeneG);
+  if(t.closest("#gneu")){$("gform").hidden=!$("gform").hidden;return}
+  if(t.closest("#gok")){const n=$("gn1").value.trim();if(!n)return;const ng=neueG(n,$("gn3").value,$("gn2").value);gsp();offeneG=ng.id;galerieZeigen();return}
+  if(t.closest("#gexp"))return exportieren();
+  if(t.closest("#gzur")){offeneG=null;return galerieZeigen()}
+  if(b&&b.classList.contains("gkarte")){offeneG=b.dataset.id;return galerieZeigen()}
+  if(!g)return;
+  if(t.closest("#gadd"))return gPick(g);
+  if(t.closest("#gshow"))return sOeffne(g.fotos.map(fFind).filter(Boolean),0,true);
+  if(t.closest("#gdup")){const d=Object.assign({},g,{id:Date.now().toString(36),name:g.name+" (Kopie)",status:"entwurf",fotos:[...g.fotos]});galerien.push(d);gsp();offeneG=d.id;return galerieZeigen()}
+  if(t.closest("#garch")){g.status="archiv";gsp();return galerieZeigen()}
+  if(t.closest("#gdel")){if(!gLoesch){gLoesch=true;$("gdel").textContent="Wirklich löschen?";return}galerien.splice(galerien.indexOf(g),1);gsp();gLoesch=false;offeneG=null;return galerieZeigen()}
+  const it=t.closest(".gitem");if(!it)return;const k=+it.dataset.k,a=b&&b.dataset.a;
+  if(!a)return sOeffne(g.fotos.map(fFind).filter(Boolean),k,false);
+  if(a==="x")g.fotos.splice(k,1);if(a==="t")g.titel=g.fotos[k];
+  if(a==="l"&&k>0)[g.fotos[k-1],g.fotos[k]]=[g.fotos[k],g.fotos[k-1]];
+  if(a==="r"&&k<g.fotos.length-1)[g.fotos[k+1],g.fotos[k]]=[g.fotos[k],g.fotos[k+1]];
+  gsp();galerieZeigen()};
+$("portfolio").oninput=e=>{const g=gFind(offeneG);if(!g)return;const i=e.target.id;
+  if(i==="ga1")g.name=e.target.value;if(i==="ga2")g.status=e.target.value;if(i==="ga6")g.beschr=e.target.value;
+  if(i==="ga3"||i==="ga4"||i==="ga5"){g.layout=$("ga3").value;g.spalten=+$("ga4").value;g.abstand=+$("ga5").value;const el=document.querySelector("#portfolio .gal");el.className="gal "+g.layout;el.style.setProperty("--sp",g.spalten);el.style.setProperty("--ab",g.abstand+"px")}
+  gsp()};
+function gPick(g){$("pgrid").innerHTML=fotoListe.map(f=>`<button data-id="${f.id}" class="${g.fotos.includes(f.id)?"an":""}"><img src="${fUrl(f,"thumb")}" alt="${esc(f.titel)}"></button>`).join("")||'<p class="sub">Lade zuerst Fotos unter „Meine Fotos“ hoch.</p>';
+  $("pgrid").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id=+b.dataset.id;g.fotos=g.fotos.includes(id)?g.fotos.filter(x=>x!==id):[...g.fotos,id];b.classList.toggle("an");gsp()};
+  $("pok").onclick=()=>{$("gpick").close();galerieZeigen()};$("gpick").showModal()}
+/* Diashow und Vollbild */
+function sZeige(){const f=ss.l[ss.i];$("sbild").src=fUrl(f,"web");$("sbild").classList.remove("zoom");$("sinfo").textContent=f.titel+(f.text?" – "+f.text:"")}
+function sAuto(an){clearInterval(ss.t);ss.t=null;$("sp").textContent=an?"⏸":"▶";if(an&&ss.l.length>1)ss.t=setInterval(()=>{ss.i=(ss.i+1)%ss.l.length;sZeige()},+$("sspeed").value)}
+function sOeffne(l,i,auto){if(!l.length)return;ss.l=l;ss.i=i;sZeige();$("show").showModal();sAuto(auto)}
+$("sz").onclick=()=>{ss.i=(ss.i-1+ss.l.length)%ss.l.length;sZeige()};$("sw").onclick=()=>{ss.i=(ss.i+1)%ss.l.length;sZeige()};
+$("sp").onclick=()=>sAuto(!ss.t);$("sx").onclick=()=>$("show").close();$("show").onclose=()=>sAuto(false);$("sspeed").onchange=()=>{if(ss.t)sAuto(true)};
 $("show").onkeydown=e=>{if(e.key==="ArrowRight")$("sw").click();if(e.key==="ArrowLeft")$("sz").click()};
-neuLaden();
+$("sbild").onclick=()=>$("sbild").classList.toggle("zoom");
+/* Export als eigenständige Webseite */
+const VORLAGE=`<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITEL__</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#111214;color:#eceef2;font:16px/1.6 system-ui,sans-serif}header,main,nav{max-width:1200px;margin:0 auto;padding:0 20px}header{padding-top:48px}h1{font-size:clamp(2rem,6vw,3.4rem);margin:0;letter-spacing:-.03em}header p{color:#9aa1ad;margin:6px 0}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding-top:24px;padding-bottom:8px;border-bottom:1px solid #2a2e36}nav a{color:#9aa1ad;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}nav a.on{color:#fff;border-color:#8c98ff}
+h2{margin:28px 0 4px}.gal{margin:20px 0 60px}.gal.raster{display:grid;grid-template-columns:repeat(var(--sp),1fr);gap:var(--ab)}.gal.raster img{aspect-ratio:1;object-fit:cover}.gal.masonry{columns:var(--sp);column-gap:var(--ab)}.gal.masonry img{margin-bottom:var(--ab)}
+.gal img{width:100%;display:block;cursor:zoom-in;border-radius:4px}@media(max-width:700px){.gal{--sp:2!important}}
+#lb{position:fixed;inset:0;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}#lb img{max-width:92vw;max-height:78vh}#lb button{position:absolute;background:#0008;color:#fff;border:0;font-size:2rem;padding:8px 16px;cursor:pointer}.x{top:10px;right:10px}.p{left:6px;top:45%}.nx{right:6px;top:45%}[hidden]{display:none!important}footer{text-align:center;color:#6b7280;padding:40px 0;font-size:.85rem}</style>
+<body><header><h1>__TITEL__</h1><p id="sw"></p><p id="bio"></p><p id="ko"></p></header><nav id="n"></nav><main id="m"></main><div id="lb" hidden></div><footer>Erstellt mit Pixelverse</footer>
+<script>const D=__DATA__,m=document.getElementById("m"),n=document.getElementById("n"),lb=document.getElementById("lb");let li=0,list=[];
+document.getElementById("sw").textContent=D.schwer;document.getElementById("bio").textContent=D.bio;document.getElementById("ko").textContent=D.kontakt;
+function show(id){const g=D.gal.find(x=>x.id===id)||D.gal.find(x=>x.l)||D.gal[0];if(!g)return;list=g.f;
+n.innerHTML=D.gal.filter(x=>x.l||x.id===g.id).map(x=>'<a href="#'+x.id+'"'+(x.id===g.id?' class="on"':'')+'>'+x.n+'</a>').join("");
+m.innerHTML='<h2>'+g.n+'</h2><p>'+(g.b||"")+'</p><div class="gal '+g.lay+'" style="--sp:'+g.sp+';--ab:'+g.ab+'px">'+g.f.map((i,k)=>'<img src="'+D.imgs[i].u+'" alt="'+D.imgs[i].t+'" data-k="'+k+'">').join("")+'</div>'}
+function op(k){li=k;lb.hidden=false;const im=D.imgs[list[k]];lb.innerHTML='<button class="x">✕</button><button class="p">‹</button><img src="'+im.u+'" alt=""><button class="nx">›</button><p>'+im.t+(im.d?" – "+im.d:"")+(im.e?"<br><small>"+im.e+"</small>":"")+"</p>"}
+m.onclick=e=>{if(e.target.dataset.k)op(+e.target.dataset.k)};
+lb.onclick=e=>{const c=e.target.className;if(c==="x"||e.target===lb)lb.hidden=true;if(c==="p")op((li+list.length-1)%list.length);if(c==="nx")op((li+1)%list.length)};
+onkeydown=e=>{if(lb.hidden)return;if(e.key==="Escape")lb.hidden=true;if(e.key==="ArrowRight")op((li+1)%list.length);if(e.key==="ArrowLeft")op((li+list.length-1)%list.length)};
+onhashchange=()=>show(location.hash.slice(1));show(location.hash.slice(1));<\/script></html>`;
+const kompr=blob=>new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82))};im.src=URL.createObjectURL(blob)});
+const exLine=e=>[e.kam,e.obj,e.blende&&"f/"+e.blende,fz(e.zeit),e.iso&&"ISO "+e.iso,e.brenn&&Math.round(e.brenn)+" mm"].filter(Boolean).join(" · ");
+async function baueExport(){
+  const inc=galerien.filter(g=>g.status==="oeffentlich"||g.status==="unlisted");if(!inc.length)return null;
+  const ids=[...new Set(inc.flatMap(g=>g.fotos))],imgs={};
+  for(const id of ids){const f=fFind(id);if(f)imgs[id]={u:await kompr(f.web||f.blob),t:esc(f.titel),d:esc(f.text),e:einst.exif?esc(exLine(f.exif)):""}}
+  const data={schwer:einst.p2,kontakt:einst.p3,bio:einst.p4,imgs,gal:inc.map(g=>({id:g.id,n:esc(g.name),b:esc(g.beschr),l:g.status==="oeffentlich",lay:g.layout,sp:g.spalten,ab:g.abstand,f:g.fotos.filter(i=>imgs[i]),c:g.titel}))};
+  return VORLAGE.replaceAll("__TITEL__",esc(einst.p1||"Portfolio")).replace("__DATA__",()=>JSON.stringify(data).replace(/</g,"\\u003c"))}
+async function exportieren(){$("gmsg").textContent="Erstelle Webseite …";const html=await baueExport();
+  if(!html){$("gmsg").textContent="Keine Galerie mit Status „Öffentlich“ oder „Nicht gelistet“. Stelle zuerst eine Galerie um.";return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="portfolio.html";a.click();
+  $("gmsg").textContent=`Fertig: portfolio.html (${Math.round(html.length/1048576*10)/10} MB). Lade sie in dein GitHub-Repository hoch, dann ist sie unter .../portfolio.html erreichbar.`}
+galerieZeigen();
 </script>
 </body>
 </html>
